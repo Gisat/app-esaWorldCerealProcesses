@@ -1,4 +1,5 @@
-import { UsedAuthCookies, UsedAuthHeaders } from './enums.auth';
+import { UsedHeaderNames } from '@gisatcz/ptr-be-core/node';
+import { UsedAuthCookies } from './enums.auth';
 
 interface LogoutFetchProps {
 	logoutUrl: string;
@@ -21,7 +22,7 @@ export const fetchLogoutNotification = async (props: LogoutFetchProps): Promise<
 	if (!sessionId) console.warn('Logout: Missing SID from browser');
 
 	const headers = sessionId
-		? { [UsedAuthHeaders.SESSION_ID]: sessionId }
+		? { [UsedHeaderNames.Sid]: sessionId }
 		: undefined;
 
 	// make notify GET request to backend for logout

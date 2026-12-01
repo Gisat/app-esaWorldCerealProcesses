@@ -13,8 +13,3 @@ export enum UsedAuthCookies {
 	/** Session ID cookie from the backend */
 	SESSION_ID = 'x-session-id',
 }
-
-export enum UsedAuthHeaders {
-	/** Session ID propagated from Next server handlers to backend services */
-	SESSION_ID = 'sid',
-}

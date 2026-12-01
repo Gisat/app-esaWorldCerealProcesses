@@ -1,5 +1,5 @@
-import { Nullable, ServerError, AuthorizationError } from '@gisatcz/ptr-be-core/node';
-import { UsedAuthCookies, UsedAuthHeaders } from './enums.auth';
+import { Nullable, ServerError, AuthorizationError, UsedHeaderNames } from '@gisatcz/ptr-be-core/node';
+import { UsedAuthCookies } from './enums.auth';
 
 // Define the interface for the properties of the fetchWithSessions function
 interface FetchWithBrowserSessionProps {
@@ -50,7 +50,7 @@ export const fetchWithSessions = async (props: FetchWithBrowserSessionProps): Pr
 
     // Forward the browser session to backend using a dedicated session header.
     const headersWithSessionId = usedSessionId
-        ? { ...headers, [UsedAuthHeaders.SESSION_ID]: usedSessionId, Cookie: cookieHeader || `${UsedAuthCookies.SESSION_ID}=${usedSessionId}` }
+        ? { ...headers, [UsedHeaderNames.Sid]: usedSessionId, Cookie: cookieHeader || `${UsedAuthCookies.SESSION_ID}=${usedSessionId}` }
         : { ...headers };
 
     // Make the fetch request to the backend
@@ -68,7 +68,7 @@ export const fetchWithSessions = async (props: FetchWithBrowserSessionProps): Pr
 
     // Check if the response is successful
     if (response.ok) {
-        const updatedSessionId = response.headers.get(UsedAuthHeaders.SESSION_ID);
+        const updatedSessionId = response.headers.get(UsedHeaderNames.Sid);
 
         // Check if the session header is missing when a session ID is required
         if (!updatedSessionId && props.requireSessionId) {

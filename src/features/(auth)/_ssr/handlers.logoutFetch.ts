@@ -1,4 +1,5 @@
-import { UsedAuthCookies, UsedAuthHeaders } from "@features/(shared)/ssr/ssr-auth/enums.auth";
+import { UsedHeaderNames } from "@gisatcz/ptr-be-core/node";
+import { UsedAuthCookies } from "@features/(shared)/ssr/ssr-auth/enums.auth";
 
 interface LogoutFetchProps {
     identityServiceUrl: string,
@@ -29,7 +30,7 @@ export const fetchLogoutNotification = async (
 
     // prepare body for session exchange
     const body = {
-        [UsedAuthHeaders.SESSION_ID]: sessionCookie?.value
+        [UsedHeaderNames.Sid]: sessionCookie?.value
     }
 
     // make notify POST request to backend for session exchange

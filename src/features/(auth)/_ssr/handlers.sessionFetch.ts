@@ -2,7 +2,8 @@ import { Nullable } from "@features/(shared)/_logic/types.universal";
 import { ErrorBehavior } from "@gisatcz/ptr-fe-core/globals";
 import { HttpStatusCode } from "@gisatcz/ptr-fe-core/globals";
 import { BaseHttpError } from "@gisatcz/ptr-fe-core/globals";
-import { UsedAuthCookies, UsedAuthHeaders } from "@features/(shared)/ssr/ssr-auth/enums.auth";
+import { UsedHeaderNames } from "@gisatcz/ptr-be-core/node";
+import { UsedAuthCookies } from "@features/(shared)/ssr/ssr-auth/enums.auth";
 
 // Define the interface for the properties of the fetchWithSessions function
 interface FetchWithBrowserSessionProps {
@@ -63,7 +64,7 @@ export const fetchWithSessions = async (
 
   // Add the session id header if it exists
   const headersWithCookies = sessionCookie
-    ? { ...headers, [UsedAuthHeaders.SESSION_ID]: sessionCookie.value, Cookie: cookieHeader || `${UsedAuthCookies.SESSION_ID}=${sessionCookie.value}` }
+    ? { ...headers, [UsedHeaderNames.Sid]: sessionCookie.value, Cookie: cookieHeader || `${UsedAuthCookies.SESSION_ID}=${sessionCookie.value}` }
     : { ...headers }
 
   // Make the fetch request to the backend
@@ -89,7 +90,7 @@ export const fetchWithSessions = async (
 
   // Check if the response is successful
   if (response.ok) {
-    const sessionId = response.headers.get(UsedAuthHeaders.SESSION_ID);
+    const sessionId = response.headers.get(UsedHeaderNames.Sid);
 
     // Check if the session id header is missing when a session ID is required
     if (!sessionId && props.requireSessionId) {
