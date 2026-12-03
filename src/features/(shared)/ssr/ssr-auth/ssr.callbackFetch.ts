@@ -1,5 +1,5 @@
-import { ServerError, messageFromError } from '@gisatcz/ptr-be-core/node';
-import { OpenidResultBundle } from './ssr.openid';
+import { ServerError, messageFromError, UsedHeaderNames } from '@gisatcz/ptr-be-core/node';
+import type { OpenidResultBundle } from './ssr.openid';
 
 /**
  * Fetch from API handler to backend service with value included in cookies
@@ -28,14 +28,18 @@ export const fetchExchangeTokensForSessionId = async (exchangeEndpointUrl: strin
 			throw new ServerError(`Fetch failed with status ${response.status}: ${errorBody}`);
 		}
 
-		// get body for session id parameter
+		// Prefer the SID response header; the token exchange is the documented
+		// exception that still mirrors it into the body during rollout.
 		const backendContent = await response.json();
-		const sessionId = backendContent?.session?.session_id ?? backendContent?.session_id;
+		const sessionId =
+			response.headers.get(UsedHeaderNames.Sid) ??
+			backendContent?.session?.session_id ??
+			backendContent?.session_id;
 
 		// check for session information
 		if (!sessionId) {
 			console.error('[fetchForCookies] Missing session information in response');
-			throw new ServerError('Missing session information in response (cookie or body)');
+			throw new ServerError('Missing session information in response (header or body)');
 		}
 
 		// return cookie header
