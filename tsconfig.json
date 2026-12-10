@@ -21,6 +21,7 @@
 		"baseUrl": ".",
 		"paths": {
 			"@app/*": ["./src/app/*"],
+			"@config/*": ["./src/config/*"],
 			"@features/*": ["./src/features/*"],
 			"@tests/*": ["./src/tests/*"]
 		},
