@@ -1,0 +1,45 @@
+name: PR Agent
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  checks: read
+  # statuses: write covers the read the CI gate needs and publishes pr-agent/ci-deferred
+  # for PRs with no CI (require_ci: false).
+  statuses: write
+
+# Do not add a caller-level concurrency group with cancel-in-progress: true. Cancelling this
+# run also cancels the called pr-agent.yml job and leaves a cancelled `review / pr_agent` check
+# run on the PR head. PR-Agent counts a cancelled check run as a CI failure and a check run
+# cannot be deleted, so that head SHA could never auto-approve. pr-agent.yml serializes reviews
+# per PR instead of cancelling them.
+
+jobs:
+  # PR Checks runs only on PRs to the default branch (main). Wait for it there; PRs to other
+  # branches have no CI and skip the wait.
+  wait-for-checks:
+    if: ${{ github.base_ref == github.event.repository.default_branch }}
+    permissions:
+      actions: read
+    uses: Gisat/env-github-workflows/.github/workflows/wait-for-checks.yml@main
+    with:
+      workflows: pr-checks.yml
+
+  review:
+    needs: wait-for-checks
+    # Run even when the wait was skipped for a PR to a non-default branch.
+    if: ${{ !cancelled() }}
+    uses: Gisat/env-github-workflows/.github/workflows/pr-agent.yml@main
+    with:
+      auto_approve: true
+      # default branch: CI runs, so require it (the wait above made it complete).
+      # other bases: no CI, so publish pr-agent/ci-deferred and let branch protection
+      # enforce CI.
+      require_ci: ${{ github.base_ref == github.event.repository.default_branch }}
+    secrets:
+      REQUESTY_API_KEY: ${{ secrets.REQUESTY_API_KEY }}
