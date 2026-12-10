@@ -14,5 +14,9 @@ export const dynamic = 'force-dynamic';
  * @returns {JSX.Element} The rendered page component for the "Create Custom Products" section.
  */
 export default async function CreateCustomProductsPage() {
-	return <Suspense><CreateProductsStep1 /></Suspense>;
+	return (
+		<Suspense>
+			<CreateProductsStep1 />
+		</Suspense>
+	);
 }

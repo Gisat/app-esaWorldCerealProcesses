@@ -1,9 +1,9 @@
 .worldCereal-ProcessesTable-noProcess {
-    color: var(--textPrimaryColor);
-    font-size: var(--font-size-md);
+	color: var(--textPrimaryColor);
+	font-size: var(--font-size-md);
 }
 
 .worldCereal-ProcessesTable .mantine-Table-th {
-    font-size: var(--font-size-sm);
-    color: var(--textSecondaryColor);
+	font-size: var(--font-size-sm);
+	color: var(--textSecondaryColor);
 }

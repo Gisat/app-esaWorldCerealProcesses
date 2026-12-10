@@ -20,9 +20,7 @@ export const fetchLogoutNotification = async (props: LogoutFetchProps): Promise<
 
 	if (!sessionId) console.warn('Logout: Missing SID from browser');
 
-	const headers = sessionId
-		? { [UsedAuthHeaders.SESSION_ID]: sessionId }
-		: undefined;
+	const headers = sessionId ? { [UsedAuthHeaders.SESSION_ID]: sessionId } : undefined;
 
 	// make notify GET request to backend for logout
 	try {

@@ -1,8 +1,8 @@
 import { fetchWithSessions } from '@features/(auth)/_ssr/handlers.sessionFetch';
 import { getRequireSessionId } from '@features/(auth)/_utils/requireSessionId';
-import { ErrorBehavior } from "@gisatcz/ptr-fe-core/globals";
-import { handleRouteError } from "@gisatcz/ptr-fe-core/globals";
-import { BaseHttpError } from "@gisatcz/ptr-fe-core/globals";
+import { ErrorBehavior } from '@gisatcz/ptr-fe-core/globals';
+import { handleRouteError } from '@gisatcz/ptr-fe-core/globals';
+import { BaseHttpError } from '@gisatcz/ptr-fe-core/globals';
 import { NextRequest, NextResponse } from 'next/server';
 import { loggyError, loggyWarn } from '@gisatcz/ptr-be-core/node';
 import { UsedAuthCookies } from '@features/(shared)/ssr/ssr-auth/enums.auth';
@@ -58,7 +58,12 @@ export async function GET(req: NextRequest, context: { params: Promise<{ key: st
 		const nextResponse = NextResponse.json(backendContent);
 
 		if (sessionId) {
-			nextResponse.cookies.set(UsedAuthCookies.SESSION_ID, sessionId, { httpOnly: true, secure: secureCookie, sameSite: 'lax', path: '/' });
+			nextResponse.cookies.set(UsedAuthCookies.SESSION_ID, sessionId, {
+				httpOnly: true,
+				secure: secureCookie,
+				sameSite: 'lax',
+				path: '/',
+			});
 		}
 		return nextResponse;
 	} catch (error: any) {

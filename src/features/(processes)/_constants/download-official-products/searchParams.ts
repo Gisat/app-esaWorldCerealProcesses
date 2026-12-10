@@ -30,6 +30,4 @@ export const downloadOfficialProductsSearchParams = {
  *   serializeDownloadOfficialProductsSearchParams('/path', { collection: '2021', product: 'X' })
  *   // => '/path?product=X'  (collection omitted because it equals its default)
  */
-export const serializeDownloadOfficialProductsSearchParams = createSerializer(
-	downloadOfficialProductsSearchParams
-);
+export const serializeDownloadOfficialProductsSearchParams = createSerializer(downloadOfficialProductsSearchParams);

@@ -14,8 +14,18 @@ export const CreateCustomProductsStepper = ({ children }: { children: React.Reac
 	const pathname = usePathname();
 	const activeStep = Number(pathname.split('/').pop()) || 1;
 
-	const [{ processId, bbox, endDate, backgroundLayer, orbitState, postprocessMethodCroptype, postprocessKernelSizeCroptype, cropTypeModelType }] =
-		useQueryStates(generateCustomProductsSearchParams);
+	const [
+		{
+			processId,
+			bbox,
+			endDate,
+			backgroundLayer,
+			orbitState,
+			postprocessMethodCroptype,
+			postprocessKernelSizeCroptype,
+			cropTypeModelType,
+		},
+	] = useQueryStates(generateCustomProductsSearchParams);
 
 	const bboxArr = parseBbox(bbox);
 
@@ -33,10 +43,16 @@ export const CreateCustomProductsStepper = ({ children }: { children: React.Reac
 	const setActive = (step: number) => {
 		const targetStep = step + 1;
 		if (targetStep === activeStep) return;
-		const href = serializeGenerateCustomProductsSearchParams(
-			`/generate-custom-products/steps/${targetStep}`,
-			{ processId, bbox, endDate, backgroundLayer, orbitState, postprocessMethodCroptype, postprocessKernelSizeCroptype, cropTypeModelType }
-		);
+		const href = serializeGenerateCustomProductsSearchParams(`/generate-custom-products/steps/${targetStep}`, {
+			processId,
+			bbox,
+			endDate,
+			backgroundLayer,
+			orbitState,
+			postprocessMethodCroptype,
+			postprocessKernelSizeCroptype,
+			cropTypeModelType,
+		});
 		router.push(href);
 	};
 

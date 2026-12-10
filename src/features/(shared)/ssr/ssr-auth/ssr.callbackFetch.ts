@@ -8,12 +8,14 @@ import { OpenidResultBundle } from './ssr.openid';
  * @param method Optional - method for fetch request
  * @returns Object with cookie header, session id
  */
-export const fetchExchangeTokensForSessionId = async (exchangeEndpointUrl: string, openidBundle: OpenidResultBundle) => {
+export const fetchExchangeTokensForSessionId = async (
+	exchangeEndpointUrl: string,
+	openidBundle: OpenidResultBundle
+) => {
 	try {
-
 		//  build and execute fetch for exchange OpenID values for session ID
 		const response = await fetch(exchangeEndpointUrl as string, {
-			method: "POST",
+			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
 			},

@@ -10,7 +10,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const nextConfig = {
-
 	output: 'standalone',
 	// reactStrictMode: false,
 	// transpilePackages: ['ptr-fe-core'],
@@ -33,8 +32,7 @@ const nextConfig = {
 		// },
 	},
 
-
-	webpack(config){
+	webpack(config) {
 		// config.resolve.alias = {
 		// 	...config.resolve.alias,
 		//

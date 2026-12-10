@@ -1,15 +1,13 @@
-
-import { Loader } from "@mantine/core";
-import styles from "../shared.module.css";
+import { Loader } from '@mantine/core';
+import styles from '../shared.module.css';
 
 /** Loader for pages or componenst */
 export const PageLoader = () => {
+	return (
+		<aside className={`${styles.pageLoader}`}>
+			<Loader color={'var(--iconAccentedColor)'} />
+		</aside>
+	);
+};
 
-    return (
-        <aside className={`${styles.pageLoader}`}>
-            <Loader color={'var(--iconAccentedColor)'} />
-        </aside>
-    )
-}
-
-export default PageLoader
+export default PageLoader;

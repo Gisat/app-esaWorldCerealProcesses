@@ -8,21 +8,21 @@
  * @throws Will log an error message if the fetch request fails or if there is an error during the process.
  */
 export async function isUserLoggedIn(userInfoUrl: string, cookies: string) {
-  try {
-    const response = await fetch(userInfoUrl, {
-      headers: {
-        Cookie: cookies,
-      },
-    });
-    if (!response.ok) {
-      console.error("Failed to fetch user info:", response.statusText);
-      return false;
-    }
-    const data = await response.json();
-    console.log("User info data:", data);
-    return !!data.email;
-  } catch (error) {
-    console.error("User Info Error:", error);
-    return false;
-  }
+	try {
+		const response = await fetch(userInfoUrl, {
+			headers: {
+				Cookie: cookies,
+			},
+		});
+		if (!response.ok) {
+			console.error('Failed to fetch user info:', response.statusText);
+			return false;
+		}
+		const data = await response.json();
+		console.log('User info data:', data);
+		return !!data.email;
+	} catch (error) {
+		console.error('User Info Error:', error);
+		return false;
+	}
 }

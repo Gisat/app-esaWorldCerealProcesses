@@ -1,28 +1,29 @@
-:root, .esaWorldCerealProcesses {
-	--accent25: #FDF6E5;
-	--accent50: #FBEFCE;
-	--accent100: #F8E7B7;
-	--accent200: #F6DFA0;
-	--accent300: #F4D889;
-	--accent400: #F0C85B;
-	--accent500: #EBB92D;
-	--accent600: #D2A014;
-	--accent700: #A47D0F;
-	--accent800: #775A0B;
+:root,
+.esaWorldCerealProcesses {
+	--accent25: #fdf6e5;
+	--accent50: #fbefce;
+	--accent100: #f8e7b7;
+	--accent200: #f6dfa0;
+	--accent300: #f4d889;
+	--accent400: #f0c85b;
+	--accent500: #ebb92d;
+	--accent600: #d2a014;
+	--accent700: #a47d0f;
+	--accent800: #775a0b;
 	--accent900: #493707;
-	--accent950: #1B1402;
+	--accent950: #1b1402;
 
-	--base0: #FFFEFC;
-	--base25: #F8F7F5;
-	--base50: #F3F2F0;
-	--base100: #EDECEA;
-	--base200: #E5E4E2;
-	--base300: #CCCBC9;
-	--base400: #ABAAA8;
+	--base0: #fffefc;
+	--base25: #f8f7f5;
+	--base50: #f3f2f0;
+	--base100: #edecea;
+	--base200: #e5e4e2;
+	--base300: #cccbc9;
+	--base400: #abaaa8;
 	--base500: #868684;
 	--base600: #666563;
-	--base700: #4E4D4B;
+	--base700: #4e4d4b;
 	--base800: #353432;
-	--base900: #2B2A28;
-	--base950: #1D1D1B;
+	--base900: #2b2a28;
+	--base950: #1d1d1b;
 }

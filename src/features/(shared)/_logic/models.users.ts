@@ -1,3 +1,3 @@
-export interface UserInfo{
-    email: string
+export interface UserInfo {
+	email: string;
 }

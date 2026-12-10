@@ -69,11 +69,13 @@ export default function DownloadStep2Client() {
 	 */
 	const bboxArr = parseBbox(bbox);
 
-	const validation = downloadStep2Schema.safeParse(nullsToUndefined({
-		collection,
-		product,
-		bbox,
-	}));
+	const validation = downloadStep2Schema.safeParse(
+		nullsToUndefined({
+			collection,
+			product,
+			bbox,
+		})
+	);
 
 	const nextStepDisabled = !bboxIsInBounds || !validation.success;
 
@@ -98,7 +100,9 @@ export default function DownloadStep2Client() {
 	 * @type {URLSearchParams}
 	 */
 	const productLabel = product ? (formParams.product.options.find((o) => o.value === product)?.label ?? product) : '';
-	const collectionLabel = collection ? (formParams.collection.options.find((o) => o.value === collection)?.label ?? collection) : '';
+	const collectionLabel = collection
+		? (formParams.collection.options.find((o) => o.value === collection)?.label ?? collection)
+		: '';
 	const title = productLabel && collectionLabel ? `Download: ${productLabel} (${collectionLabel})` : undefined;
 
 	const urlParams = new URLSearchParams({
@@ -106,7 +110,14 @@ export default function DownloadStep2Client() {
 		collection: collection ?? '',
 		product: product ?? '',
 		...(title ? { title } : {}),
-		...(product ? { customProperties: JSON.stringify({ process_type: processTypes.download, ...(backgroundLayer ? { background_layer: backgroundLayer } : {}) }) } : {}),
+		...(product
+			? {
+					customProperties: JSON.stringify({
+						process_type: processTypes.download,
+						...(backgroundLayer ? { background_layer: backgroundLayer } : {}),
+					}),
+				}
+			: {}),
 	});
 
 	/**
@@ -149,10 +160,9 @@ export default function DownloadStep2Client() {
 	 */
 	useEffect(() => {
 		if (data?.key) {
-			const baseHref = serializeDownloadOfficialProductsSearchParams(
-				'/download-official-products/steps/3',
-				{ backgroundLayer }
-			);
+			const baseHref = serializeDownloadOfficialProductsSearchParams('/download-official-products/steps/3', {
+				backgroundLayer,
+			});
 			const separator = baseHref.includes('?') ? '&' : '?';
 			router.push(`${baseHref}${separator}jobKey=${encodeURIComponent(data.key)}`);
 		}

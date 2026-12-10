@@ -4,7 +4,6 @@
 	max-width: none;
 }
 
-
 .step2-container .worldCereal-Select .mantine-Select-input,
 .step2-container .worldCereal-Input .mantine-TextInput-input,
 .step2-container .worldCereal-Input .mantine-NumberInput-input {
@@ -126,22 +125,18 @@
 	transform: none;
 }
 
-.step2-thumb-label.is-start{
+.step2-thumb-label.is-start {
 	margin-right: 3.5rem;
 }
 
-.step2-thumb-label.is-end{
+.step2-thumb-label.is-end {
 	margin-left: 3.5rem;
 }
-
-
 
 .step2-thumb-label.is-end .step2-thumb-label-arrow {
 	left: 4px;
 	transform: none;
 }
-
-
 
 .step2-suggested-periods {
 	display: flex;
@@ -158,10 +153,10 @@
 	background-color: transparent;
 }
 
-.step2-suggested-period-option[data-checked="true"] .mantine-Radio-radio {
+.step2-suggested-period-option[data-checked='true'] .mantine-Radio-radio {
 	background-color: #fdd835;
 }
 
-.step2-suggested-period-option[data-checked="true"] .mantine-Radio-icon {
+.step2-suggested-period-option[data-checked='true'] .mantine-Radio-icon {
 	color: white;
 }

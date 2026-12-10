@@ -84,7 +84,7 @@ export const enum customProductsDateLimits {
  * @property {string} endDate - The default end date for products.
  */
 export const enum defaultProductsDates {
-	endDate = customProductsDateLimits.max
+	endDate = customProductsDateLimits.max,
 }
 
 /**

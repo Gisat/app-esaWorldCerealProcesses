@@ -13,5 +13,9 @@ import CreateProductsStep2Client from '@features/pages/processes/create-custom-p
 export const dynamic = 'force-dynamic';
 
 export default async function CreateProductsStep2() {
-	return <Suspense><CreateProductsStep2Client /></Suspense>;
+	return (
+		<Suspense>
+			<CreateProductsStep2Client />
+		</Suspense>
+	);
 }

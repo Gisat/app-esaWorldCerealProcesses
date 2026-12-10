@@ -1,9 +1,9 @@
 import { fetchWithSessions } from '@features/(auth)/_ssr/handlers.sessionFetch';
 import { NextRequest, NextResponse } from 'next/server';
 import getNamespaceByProcessId from '@features/(processes)/_utils/namespaceByProcessId';
-import { handleRouteError } from "@gisatcz/ptr-fe-core/globals";
-import { ErrorBehavior } from "@gisatcz/ptr-fe-core/globals";
-import { BaseHttpError } from "@gisatcz/ptr-fe-core/globals";
+import { handleRouteError } from '@gisatcz/ptr-fe-core/globals';
+import { ErrorBehavior } from '@gisatcz/ptr-fe-core/globals';
+import { BaseHttpError } from '@gisatcz/ptr-fe-core/globals';
 import getBoundaryDates from '@features/(processes)/_utils/boundaryDates';
 import { transformDate } from '@features/(processes)/_utils/transformDate';
 import { getRequireSessionId } from '@features/(auth)/_utils/requireSessionId';
@@ -76,7 +76,9 @@ export async function GET(req: NextRequest) {
 			...(title ? { title } : {}),
 			...(orbitState && { orbitState }),
 			...(isCropType && postprocessMethodCroptype ? { postprocessMethodCroptype } : {}),
-			...(isCropType && postprocessMethodCroptype === customProductsPostprocessMethods.majorityVote && postprocessKernelSizeCroptype
+			...(isCropType &&
+			postprocessMethodCroptype === customProductsPostprocessMethods.majorityVote &&
+			postprocessKernelSizeCroptype
 				? { postprocessKernelSizeCroptype }
 				: {}),
 			...(!isCropType && postprocessMethod ? { postprocessMethod } : {}),
@@ -88,7 +90,9 @@ export async function GET(req: NextRequest) {
 			...(croptypeHeadZip ? { croptypeHeadZip } : {}),
 			...(maskCropland !== undefined && enableCroplandHead ? { maskCropland } : {}),
 			...(postprocessMethodCropland && enableCroplandHead ? { postprocessMethodCropland } : {}),
-			...(postprocessMethodCropland === customProductsPostprocessMethods.majorityVote && postprocessKernelSizeCropland && enableCroplandHead
+			...(postprocessMethodCropland === customProductsPostprocessMethods.majorityVote &&
+			postprocessKernelSizeCropland &&
+			enableCroplandHead
 				? { postprocessKernelSizeCropland }
 				: {}),
 			...(customProperties ? { customProperties } : {}),
@@ -118,7 +122,12 @@ export async function GET(req: NextRequest) {
 		const nextResponse = NextResponse.json(backendContent);
 
 		if (sessionId) {
-			nextResponse.cookies.set(UsedAuthCookies.SESSION_ID, sessionId, { httpOnly: true, secure: secureCookie, sameSite: 'lax', path: '/' });
+			nextResponse.cookies.set(UsedAuthCookies.SESSION_ID, sessionId, {
+				httpOnly: true,
+				secure: secureCookie,
+				sameSite: 'lax',
+				path: '/',
+			});
 		}
 		return nextResponse;
 	} catch (error: any) {

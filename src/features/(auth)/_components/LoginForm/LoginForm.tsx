@@ -1,8 +1,8 @@
-"use client"
+'use client';
 
-import { Button, Card } from "@mantine/core";
-import "./LoginForm.css";
-import {JSX} from "react";
+import { Button, Card } from '@mantine/core';
+import './LoginForm.css';
+import { JSX } from 'react';
 
 /**
  * LoginForm component
@@ -12,15 +12,16 @@ import {JSX} from "react";
  *
  * @returns {JSX.Element} The rendered login form component.
  */
-export const LoginForm =  (): JSX.Element => {
-    
-    return (
-        <Card shadow="sm" padding="xl" radius="md" withBorder className="ptr-LoginForm">
-            <h3 className="ptr-LoginForm-title">Account Access</h3>
-            <div className="ptr-LoginForm-content">
-                <Button onClick={() => window.location.href = "/api/auth/iam"} className="ptr-authButton">Login</Button>
-                {/*<Button className="ptr-authButton" color="gray">Register</Button>*/}
-            </div>
-        </Card>
-    )
-}
+export const LoginForm = (): JSX.Element => {
+	return (
+		<Card shadow="sm" padding="xl" radius="md" withBorder className="ptr-LoginForm">
+			<h3 className="ptr-LoginForm-title">Account Access</h3>
+			<div className="ptr-LoginForm-content">
+				<Button onClick={() => (window.location.href = '/api/auth/iam')} className="ptr-authButton">
+					Login
+				</Button>
+				{/*<Button className="ptr-authButton" color="gray">Register</Button>*/}
+			</div>
+		</Card>
+	);
+};

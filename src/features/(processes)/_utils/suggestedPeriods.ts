@@ -89,10 +89,7 @@ export const shiftPeriodToYear = (
  * has fully passed relative to `today`. Convenience wrapper over
  * `shiftPeriodToYear`.
  */
-export const shiftPeriodToLatestFullyPastYear = (
-	period: SuggestedPeriod,
-	today: Date
-): ShiftedSuggestedPeriod => {
+export const shiftPeriodToLatestFullyPastYear = (period: SuggestedPeriod, today: Date): ShiftedSuggestedPeriod => {
 	return shiftPeriodToYear(period, today.getFullYear(), today);
 };
 

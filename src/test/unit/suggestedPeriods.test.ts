@@ -188,9 +188,7 @@ describe('findLatestFullyAvailableShiftedPeriod', () => {
 		// Baseline 2021-11-01 -> 2022-02-28 has a 1-year offset.
 		// On Aug 1, 2026 the season's end (Feb 28) is fully past in 2026,
 		// so shiftedStartDate must be Nov 1, 2025 (not Nov 1, 2026).
-		const novFeb: SuggestedPeriod[] = [
-			{ id: '2021-11-01_2022-02-28', startDate: '2021-11-01', endDate: '2022-02-28' },
-		];
+		const novFeb: SuggestedPeriod[] = [{ id: '2021-11-01_2022-02-28', startDate: '2021-11-01', endDate: '2022-02-28' }];
 		const result = findLatestFullyAvailableShiftedPeriod(novFeb, new Date(2026, 7, 1));
 		expect(result?.shiftedStartDate.getFullYear()).toBe(2025);
 		expect(result?.shiftedStartDate.getMonth()).toBe(10);

@@ -1,3 +1,3 @@
-export enum IAM_CONSTANTS{
-    Cookie_Email = "iam_email"
+export enum IAM_CONSTANTS {
+	Cookie_Email = 'iam_email',
 }

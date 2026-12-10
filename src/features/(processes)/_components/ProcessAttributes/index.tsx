@@ -46,7 +46,9 @@ export const CopyableText = ({ text, maxLength = 31 }: { text: string; maxLength
 	return (
 		<span className="process-attr-copy" onClick={handleCopy} title={`Click to copy: ${text}`}>
 			{display}
-			{copied && <span style={{ marginLeft: 4, fontSize: '0.75em', color: 'var(--successColor, #4caf50)' }}>Copied!</span>}
+			{copied && (
+				<span style={{ marginLeft: 4, fontSize: '0.75em', color: 'var(--successColor, #4caf50)' }}>Copied!</span>
+			)}
 		</span>
 	);
 };
@@ -93,7 +95,10 @@ const ProcessAttributes = (props: ProcessAttributesProps) => {
 		{ label: 'Post process method - croptype', value: props.postprocessMethodCroptype },
 		{
 			label: 'Post process kernel size - croptype',
-			value: typeof props.postprocessKernelSizeCroptype === 'number' ? String(props.postprocessKernelSizeCroptype) : undefined,
+			value:
+				typeof props.postprocessKernelSizeCroptype === 'number'
+					? String(props.postprocessKernelSizeCroptype)
+					: undefined,
 		},
 		{
 			label: 'Cropland head',
@@ -106,7 +111,10 @@ const ProcessAttributes = (props: ProcessAttributesProps) => {
 		{ label: 'Post process method - cropland', value: props.postprocessMethodCropland },
 		{
 			label: 'Post process kernel size - cropland',
-			value: typeof props.postprocessKernelSizeCropland === 'number' ? String(props.postprocessKernelSizeCropland) : undefined,
+			value:
+				typeof props.postprocessKernelSizeCropland === 'number'
+					? String(props.postprocessKernelSizeCropland)
+					: undefined,
 		},
 	];
 

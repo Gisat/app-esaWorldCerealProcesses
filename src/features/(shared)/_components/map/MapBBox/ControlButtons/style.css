@@ -1,7 +1,7 @@
 .worldCereal-Mapbbox-ControlButtons {
-	top: .6rem; 
-	left: .4rem;
-	gap: .5rem;
+	top: 0.6rem;
+	left: 0.4rem;
+	gap: 0.5rem;
 	position: absolute;
 	display: flex;
 	flex-direction: row;
@@ -9,6 +9,6 @@
 }
 
 .worldCereal-Mapbbox-ControlButtons .worldCereal-Button span {
-	font-size: .85rem;
+	font-size: 0.85rem;
 	color: var(--textPrimaryColor);
 }

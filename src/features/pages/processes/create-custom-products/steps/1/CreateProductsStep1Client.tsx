@@ -17,14 +17,7 @@ import './CreateProductsStep1Client.css';
 
 export default function CreateProductsStep1Client() {
 	const [
-		{
-			processId,
-			cropTypeModelType,
-			seasonalModelZip,
-			enableCroplandHead,
-			landcoverHeadZip,
-			croptypeHeadZip,
-		},
+		{ processId, cropTypeModelType, seasonalModelZip, enableCroplandHead, landcoverHeadZip, croptypeHeadZip },
 		setParams,
 	] = useQueryStates(generateCustomProductsSearchParams);
 
