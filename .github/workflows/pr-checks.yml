@@ -2,71 +2,20 @@ name: PR Checks
 
 on:
   pull_request:
+    # PR Checks runs for PRs to the default branch only. Set `branches` to your default branch
+    # (`main` or `master`); workflow triggers cannot use expressions. PRs to other branches
+    # intentionally have no CI; PR-Agent's require_ci handling covers their auto-approval.
     branches:
       - main
-      - master
-      - dev
-      - rc
 
 permissions:
   contents: read
   actions: write
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: lts/*
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Lint
-        run: npm run lint
-
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: lts/*
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Test
-        run: npm test
-
-  docker-build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Build Docker image
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          load: true
-          tags: app-esaworldcereal:test
-          cache-from: type=gha,scope=base
-          cache-to: type=gha,scope=base,mode=max,ignore-error=true
+  checks:
+    # @main is intentional: the shared repo is private and Gisat-owned, and this repository
+    # is in the same organization (see Gisat/env-github-workflows README).
+    uses: Gisat/env-github-workflows/.github/workflows/pr-checks.yml@main
+    with:
+      docker-image-tag: app-esaworldcereal:test
