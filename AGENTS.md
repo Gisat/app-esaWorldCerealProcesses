@@ -26,9 +26,10 @@ background_process(action="logs", id="<process-id>")
 
 ## Scripts
 
-| Command | Purpose |
-|---------|---------|
-| `npm run dev` | Start dev server (use via `background_process`) |
-| `npm run build` | Production build |
-| `npm run lint` | ESLint |
-| `npm test` | Jest tests |
+| Command                | Purpose                                         |
+| ---------------------- | ----------------------------------------------- |
+| `npm run dev`          | Start dev server (use via `background_process`) |
+| `npm run build`        | Production build                                |
+| `npm run lint`         | ESLint                                          |
+| `npm run format:check` | Prettier format check                           |
+| `npm test`             | Jest tests                                      |
