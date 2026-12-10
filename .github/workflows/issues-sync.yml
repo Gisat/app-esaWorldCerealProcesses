@@ -7,20 +7,13 @@ on:
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
-    steps:
-    - name: Generate GitHub App Token
-      id: get_token
-      uses: actions/create-github-app-token@v3
-      with:
-        client-id: ${{ secrets.NOTION_SYNC_APP_ID }}
-        private-key: ${{ secrets.NOTION_SYNC_APP_KEY }}
-
-    - name: Notion Sync Action
-      uses: Gisat/ptr-github-issues-for-notion@wip
-      with:
-        github-token: ${{ steps.get_token.outputs.token }}
-        notion-token: ${{ secrets.NOTION_TOKEN }}
-        notion-task-ds: ${{ secrets.NOTION_TASK_DS }}
-        notion-project-ds: ${{ secrets.NOTION_PROJECT_DS }}
-        notion-users-ds: ${{ secrets.NOTION_USERS_DS }}
+    # @main is intentional: the shared repo is private and Gisat-owned, and this repository
+    # is in the same organization (see Gisat/env-github-workflows README).
+    uses: Gisat/env-github-workflows/.github/workflows/issues-sync.yml@main
+    secrets:
+      NOTION_SYNC_APP_ID: ${{ secrets.NOTION_SYNC_APP_ID }}
+      NOTION_SYNC_APP_KEY: ${{ secrets.NOTION_SYNC_APP_KEY }}
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_TASK_DS: ${{ secrets.NOTION_TASK_DS }}
+      NOTION_PROJECT_DS: ${{ secrets.NOTION_PROJECT_DS }}
+      NOTION_USERS_DS: ${{ secrets.NOTION_USERS_DS }}
