@@ -1,22 +1,22 @@
 a:has(.worldCereal-NavbarItem) {
-  text-decoration: none;
+	text-decoration: none;
 }
 
 .worldCereal-NavbarItem {
-  font-size: var(--font-size-md);
-  text-decoration: none;
-  color: var(--textPrimaryColor);
-  font-family: var(--headingsFontFamily), sans-serif;
+	font-size: var(--font-size-md);
+	text-decoration: none;
+	color: var(--textPrimaryColor);
+	font-family: var(--headingsFontFamily), sans-serif;
 
-  &:hover {
-    background: var(--hoverBackgroundColor);
-  }
+	&:hover {
+		background: var(--hoverBackgroundColor);
+	}
 
-  &:where([data-active]) {
-    border-bottom-width: 3px;
+	&:where([data-active]) {
+		border-bottom-width: 3px;
 
-    > span {
-      font-weight: bold;
-    }
-  }
+		> span {
+			font-weight: bold;
+		}
+	}
 }

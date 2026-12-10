@@ -128,22 +128,22 @@ export default function CreateProductsStep3Client() {
 							seasonId={data.seasonIds?.[0]}
 							orbitState={
 								data.orbitState
-									? formParams.orbitState.options.find((o) => o.value === data.orbitState)?.label ?? data.orbitState
+									? (formParams.orbitState.options.find((o) => o.value === data.orbitState)?.label ?? data.orbitState)
 									: undefined
 							}
 							postprocessMethodCroptype={
 								data.postprocessMethodCroptype
-									? formParams.postprocessMethodCroptype.options.find(
+									? (formParams.postprocessMethodCroptype.options.find(
 											(o) => o.value === data.postprocessMethodCroptype
-									  )?.label ?? data.postprocessMethodCroptype
+										)?.label ?? data.postprocessMethodCroptype)
 									: undefined
 							}
 							postprocessKernelSizeCroptype={data.postprocessKernelSizeCroptype}
 							postprocessMethodCropland={
 								data.postprocessMethodCropland
-									? formParams.postprocessMethodCropland.options.find(
+									? (formParams.postprocessMethodCropland.options.find(
 											(o) => o.value === data.postprocessMethodCropland
-									  )?.label ?? data.postprocessMethodCropland
+										)?.label ?? data.postprocessMethodCropland)
 									: undefined
 							}
 							postprocessKernelSizeCropland={data.postprocessKernelSizeCropland}

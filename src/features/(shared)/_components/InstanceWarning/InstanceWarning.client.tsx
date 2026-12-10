@@ -161,7 +161,7 @@ export const InstanceWarningClient: React.FC<InstanceWarningClientProps> = ({
 				role="button"
 				tabIndex={0}
 				onClick={dismiss}
-				onKeyDown={e => {
+				onKeyDown={(e) => {
 					if (e.key === 'Enter' || e.key === ' ') {
 						e.preventDefault();
 						dismiss();

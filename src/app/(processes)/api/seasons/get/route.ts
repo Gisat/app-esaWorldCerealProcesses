@@ -1,5 +1,5 @@
 import { fetchWithSessions } from '@features/(auth)/_ssr/handlers.sessionFetch';
-import { handleRouteError } from "@gisatcz/ptr-fe-core/globals";
+import { handleRouteError } from '@gisatcz/ptr-fe-core/globals';
 import { NextRequest, NextResponse } from 'next/server';
 import { seasonsParamsSchema } from '@features/(processes)/_constants/validation';
 

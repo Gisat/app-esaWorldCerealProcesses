@@ -1,22 +1,22 @@
-
 /**
  * Fetch function for SWR
  * @param url where to fetch data
- * @returns 
+ * @returns
  */
-export const swrFetcher = (url: any) => fetch(url, { 
-  redirect: 'manual',  
-  credentials: 'include', // Ensure cookies are sent
-}).then((res) => res.json())
+export const swrFetcher = (url: any) =>
+	fetch(url, {
+		redirect: 'manual',
+		credentials: 'include', // Ensure cookies are sent
+	}).then((res) => res.json());
 
-export const enumToArray = (enumType: any) => Object.values(enumType)
+export const enumToArray = (enumType: any) => Object.values(enumType);
 
-export const enumIncludes = (enumType: any, value: string) => enumToArray(enumType).includes(value)
+export const enumIncludes = (enumType: any, value: string) => enumToArray(enumType).includes(value);
 
 export const strCapitalizeFirstLetter = (str: string) => {
-    if (!str) return str;
-    return str.charAt(0).toUpperCase() + str.slice(1);
-  }
+	if (!str) return str;
+	return str.charAt(0).toUpperCase() + str.slice(1);
+};
 
 /**
  * Fetches data from the given URL with query parameters.
@@ -25,8 +25,8 @@ export const strCapitalizeFirstLetter = (str: string) => {
  * @returns {Promise<any>} - The fetched data.
  */
 export const queryFetcher = (url: string, queryParams: string) => {
-	return fetch(`${url}?${queryParams}`, { credentials: 'include' }).then(r => r.json());
-}
+	return fetch(`${url}?${queryParams}`, { credentials: 'include' }).then((r) => r.json());
+};
 
 export const truncateUrl = (url: string, maxLength = 31): string => {
 	if (url.length <= maxLength) return url;
@@ -58,5 +58,5 @@ export const truncateMiddle = (text: string, maxLength = 40): string => {
  * @returns {Promise<any>} - The fetched data.
  */
 export const fetcher = (url: string) => {
-	return fetch(`${url}`, { credentials: 'include' }).then(r => r.json());
-}
+	return fetch(`${url}`, { credentials: 'include' }).then((r) => r.json());
+};

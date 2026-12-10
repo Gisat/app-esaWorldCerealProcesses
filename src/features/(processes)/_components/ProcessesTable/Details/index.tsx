@@ -141,18 +141,18 @@ const Details = ({
 						resultFileFormat={resultFileFormat}
 						seasonalModelZip={seasonalModelZip}
 						landcoverHeadZip={landcoverHeadZip}
-					croptypeHeadZip={croptypeHeadZip}
-					startDate={startDate}
-					endDate={endDate}
-					orbitState={orbitState}
-					seasonId={seasonId}
-					postprocessMethodCroptype={postprocessMethodCroptype}
-					postprocessKernelSizeCroptype={postprocessKernelSizeCroptype}
-					enableCroplandHead={enableCroplandHead}
-					maskCropland={maskCropland}
-					postprocessMethodCropland={postprocessMethodCropland}
-					postprocessKernelSizeCropland={postprocessKernelSizeCropland}
-				/>
+						croptypeHeadZip={croptypeHeadZip}
+						startDate={startDate}
+						endDate={endDate}
+						orbitState={orbitState}
+						seasonId={seasonId}
+						postprocessMethodCroptype={postprocessMethodCroptype}
+						postprocessKernelSizeCroptype={postprocessKernelSizeCroptype}
+						enableCroplandHead={enableCroplandHead}
+						maskCropland={maskCropland}
+						postprocessMethodCropland={postprocessMethodCropland}
+						postprocessKernelSizeCropland={postprocessKernelSizeCropland}
+					/>
 				</div>
 				{status === Statuses.error ? (
 					<div className="worldCereal-ProcessesTable-Details-error">

@@ -105,9 +105,9 @@ export default function DownloadStep3Client() {
 					<div className="step3-map-section">
 						{data.bbox && (
 							<>
-							<Text size="sm" c="dimmed" mb="xs">
-								{computeExtentText(data.bbox)}
-							</Text>
+								<Text size="sm" c="dimmed" mb="xs">
+									{computeExtentText(data.bbox)}
+								</Text>
 								<MapBBox
 									mapSize={[550, 350]}
 									bbox={data.bbox}
@@ -121,9 +121,7 @@ export default function DownloadStep3Client() {
 					<div className="step3-attributes">
 						<ProcessAttributes
 							jobKey={jobKey}
-							product={
-								formParams.product.options.find((option) => option.value === data.oeoCollection)?.label
-							}
+							product={formParams.product.options.find((option) => option.value === data.oeoCollection)?.label}
 							collectionName={data.timeRange?.[0]?.split('-')?.[0]}
 							resultFileFormat={data.format === 'GTiff' ? 'GeoTIFF' : data.format}
 						/>

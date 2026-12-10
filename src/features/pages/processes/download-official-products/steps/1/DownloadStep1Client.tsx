@@ -26,10 +26,12 @@ import { downloadStep1Schema, nullsToUndefined } from '@features/(processes)/_co
 export default function DownloadStep1Client() {
 	const [{ collection, product }, setParams] = useQueryStates(downloadOfficialProductsSearchParams);
 
-	const validation = downloadStep1Schema.safeParse(nullsToUndefined({
-		collection,
-		product,
-	}));
+	const validation = downloadStep1Schema.safeParse(
+		nullsToUndefined({
+			collection,
+			product,
+		})
+	);
 
 	const nextStepDisabled = !validation.success;
 

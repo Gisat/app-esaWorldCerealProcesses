@@ -7,7 +7,19 @@ import { IconArrowLeft, IconArrowRight, IconCheck } from '@tabler/icons-react';
 import { useQueryStates } from 'nuqs';
 import TwoColumns, { Column } from '@features/(shared)/_layout/_components/Content/TwoColumns';
 import { SectionContainer } from '@features/(shared)/_layout/_components/Content/SectionContainer';
-import { Button, Group, NumberInput, Select, Stack, Radio, RangeSlider, Box, TextInput, Input, ActionIcon } from '@mantine/core';
+import {
+	Button,
+	Group,
+	NumberInput,
+	Select,
+	Stack,
+	Radio,
+	RangeSlider,
+	Box,
+	TextInput,
+	Input,
+	ActionIcon,
+} from '@mantine/core';
 import FormLabel from '@features/(shared)/_layout/_components/Content/FormLabel';
 import { TextDescription } from '@features/(shared)/_layout/_components/Content/TextDescription';
 import { MapBBox } from '@features/(shared)/_components/map/MapBBox';
@@ -156,19 +168,21 @@ export default function CreateProductsStep2Client() {
 	const isCropType = processId === customProductsProductTypes.cropType;
 	const isCropExtent = processId === customProductsProductTypes.cropExtent;
 
-	const validation = generateStep2Schema.safeParse(nullsToUndefined({
-		processId,
-		bbox,
-		endDate,
-		customSeasonId,
-		orbitState,
-		postprocessMethodCroptype,
-		postprocessKernelSizeCroptype,
-		postprocessMethodCropland,
-		postprocessKernelSizeCropland,
-		maskCropland,
-		enableCroplandHead,
-	}));
+	const validation = generateStep2Schema.safeParse(
+		nullsToUndefined({
+			processId,
+			bbox,
+			endDate,
+			customSeasonId,
+			orbitState,
+			postprocessMethodCroptype,
+			postprocessKernelSizeCroptype,
+			postprocessMethodCropland,
+			postprocessKernelSizeCropland,
+			maskCropland,
+			enableCroplandHead,
+		})
+	);
 
 	const [startDate, setStartDate] = useState<Date | null>(null);
 	const [userTouchedSeasonId, setUserTouchedSeasonId] = useState<boolean>(false);
@@ -177,13 +191,7 @@ export default function CreateProductsStep2Client() {
 		[]
 	);
 
-	const nextStepDisabled =
-		!bboxIsInBounds ||
-		!bbox ||
-		!processId ||
-		!startDate ||
-		!endDate ||
-		!validation.success;
+	const nextStepDisabled = !bboxIsInBounds || !bbox || !processId || !startDate || !endDate || !validation.success;
 
 	const suggestedPeriodsApiUrl = '/api/seasons/get';
 	const [debouncedBbox, setDebouncedBbox] = useState<string | null>(null);
@@ -316,9 +324,10 @@ export default function CreateProductsStep2Client() {
 		 * future.
 		 */
 		const overrideYear = manualYearOverrideRef.current;
-		const shifted = overrideYear !== null
-			? shiftPeriodToYear(period, overrideYear, new Date())
-			: shiftPeriodToLatestFullyPastYear(period, new Date());
+		const shifted =
+			overrideYear !== null
+				? shiftPeriodToYear(period, overrideYear, new Date())
+				: shiftPeriodToLatestFullyPastYear(period, new Date());
 
 		let startIdx = getSliderValueFromDate(shifted.shiftedStartDate);
 		const endIdx = Math.min(SLIDER_MAX, getSliderValueFromDate(shifted.shiftedEndDate));
@@ -379,18 +388,14 @@ export default function CreateProductsStep2Client() {
 		const minEndYear = startM > endM ? 1 : 0;
 		const maxEndYear = Math.min(
 			Math.floor((SLIDER_MAX - endM) / 12),
-			startM <= endM
-				? Math.floor((SLIDER_MAX - startM) / 12)
-				: Math.floor((SLIDER_MAX - startM + 12) / 12),
+			startM <= endM ? Math.floor((SLIDER_MAX - startM) / 12) : Math.floor((SLIDER_MAX - startM + 12) / 12)
 		);
 		const newEndYear = Math.max(minEndYear, Math.min(maxEndYear, prevEndYear + direction));
 
 		if (newEndYear === prevEndYear) return;
 
 		const endIdx = newEndYear * 12 + endM;
-		const startIdx = startM <= endM
-			? newEndYear * 12 + startM
-			: (newEndYear - 1) * 12 + startM;
+		const startIdx = startM <= endM ? newEndYear * 12 + startM : (newEndYear - 1) * 12 + startM;
 
 		const newStartDate = getDateFromSliderValue(startIdx);
 		const newEndDate = getDateFromSliderValue(endIdx, true);
@@ -434,7 +439,9 @@ export default function CreateProductsStep2Client() {
 		endDate ? getSliderValueFromDate(endDate) : DEFAULT_END_IDX,
 	];
 
-	const productLabel = processId ? (formParams.processId.options.find((o) => o.value === processId)?.label ?? processId) : '';
+	const productLabel = processId
+		? (formParams.processId.options.find((o) => o.value === processId)?.label ?? processId)
+		: '';
 	const title = productLabel ? `WorldCereal Processing Hub: ${productLabel}` : undefined;
 
 	const params: Record<string, string> = {
@@ -480,7 +487,10 @@ export default function CreateProductsStep2Client() {
 			}
 		}
 		if (postprocessMethodCroptype) params.postprocessMethodCroptype = postprocessMethodCroptype.toString();
-		if (postprocessMethodCroptype === customProductsPostprocessMethods.majorityVote && postprocessKernelSizeCroptype !== undefined) {
+		if (
+			postprocessMethodCroptype === customProductsPostprocessMethods.majorityVote &&
+			postprocessKernelSizeCroptype !== undefined
+		) {
 			params.postprocessKernelSizeCroptype = postprocessKernelSizeCroptype.toString();
 		}
 	} else if (isCropExtent) {
@@ -560,8 +570,8 @@ export default function CreateProductsStep2Client() {
 										setBboxDescription={setBboxDescription}
 										setBboxExtent={setBBoxExtent}
 										setBboxIsInBounds={setBboxIsInBounds}
-									backgroundLayer={backgroundLayer ?? undefined}
-									setBackgroundLayer={onSetBackgroundLayer}
+										backgroundLayer={backgroundLayer ?? undefined}
+										setBackgroundLayer={onSetBackgroundLayer}
 									/>
 								</Box>
 								<Box mt="xs">
@@ -841,45 +851,45 @@ export default function CreateProductsStep2Client() {
 										represents a minor cleaning step, whereas majority voting will introduce more fierce
 										post-processing, also depending on the selected kernel size.
 									</TextDescription>
-								<Select
-									className="worldCereal-Select"
-									size="md"
-									allowDeselect={false}
-									data={formParams.postprocessMethodCroptype.options}
-									value={postprocessMethodCroptype ?? 'majority_vote'}
-									onChange={(value) => {
-										if (value) {
-											setParams({ postprocessMethodCroptype: value as typeof postprocessMethodCroptype });
-										}
-									}}
-								/>
+									<Select
+										className="worldCereal-Select"
+										size="md"
+										allowDeselect={false}
+										data={formParams.postprocessMethodCroptype.options}
+										value={postprocessMethodCroptype ?? 'majority_vote'}
+										onChange={(value) => {
+											if (value) {
+												setParams({ postprocessMethodCroptype: value as typeof postprocessMethodCroptype });
+											}
+										}}
+									/>
 								</div>
 
-							{postprocessMethodCroptype === customProductsPostprocessMethods.majorityVote && (
-								<div>
-									<FormLabel>2.6.1. Kernel size - croptype</FormLabel>
-									<TextDescription className="step2-desc">
-										The larger the size of the kernel, the more pixel-to-pixel variations in the final map will be
-										eliminated. Must be an odd positive number not larger than 25.
-									</TextDescription>
-									<NumberInput
-										className="worldCereal-Input step2-number-input"
-										size="md"
-										value={postprocessKernelSizeCroptype ?? DEFAULT_POSTPROCESS_KERNEL_SIZE_CROPTYPE}
-									onChange={(val) => {
-										const num = Number(val);
-										if (!isNaN(num)) {
-											setParams({ postprocessKernelSizeCroptype: num });
-										}
-									}}
-									min={KERNEL_SIZE_CROPTYPE_MIN}
-									max={KERNEL_SIZE_CROPTYPE_MAX}
-									step={KERNEL_SIZE_CROPTYPE_STEP}
-								/>
-							</div>
+								{postprocessMethodCroptype === customProductsPostprocessMethods.majorityVote && (
+									<div>
+										<FormLabel>2.6.1. Kernel size - croptype</FormLabel>
+										<TextDescription className="step2-desc">
+											The larger the size of the kernel, the more pixel-to-pixel variations in the final map will be
+											eliminated. Must be an odd positive number not larger than 25.
+										</TextDescription>
+										<NumberInput
+											className="worldCereal-Input step2-number-input"
+											size="md"
+											value={postprocessKernelSizeCroptype ?? DEFAULT_POSTPROCESS_KERNEL_SIZE_CROPTYPE}
+											onChange={(val) => {
+												const num = Number(val);
+												if (!isNaN(num)) {
+													setParams({ postprocessKernelSizeCroptype: num });
+												}
+											}}
+											min={KERNEL_SIZE_CROPTYPE_MIN}
+											max={KERNEL_SIZE_CROPTYPE_MAX}
+											step={KERNEL_SIZE_CROPTYPE_STEP}
+										/>
+									</div>
+								)}
+							</Stack>
 						)}
-						</Stack>
-					)}
 
 						{isCropExtent && (
 							<Stack gap="md" w="100%">
@@ -949,20 +959,20 @@ export default function CreateProductsStep2Client() {
 											className="worldCereal-Input step2-number-input"
 											size="md"
 											value={postprocessKernelSizeCropland ?? DEFAULT_POSTPROCESS_KERNEL_SIZE_CROPLAND}
-										onChange={(val) => {
-											const num = Number(val);
-											if (!isNaN(num)) {
-												setParams({ postprocessKernelSizeCropland: num });
-											}
-										}}
-										min={KERNEL_SIZE_CROPLAND_MIN}
-										max={KERNEL_SIZE_CROPLAND_MAX}
-										step={KERNEL_SIZE_CROPLAND_STEP}
-									/>
-								</div>
-							)}
-						</Stack>
-					)}
+											onChange={(val) => {
+												const num = Number(val);
+												if (!isNaN(num)) {
+													setParams({ postprocessKernelSizeCropland: num });
+												}
+											}}
+											min={KERNEL_SIZE_CROPLAND_MIN}
+											max={KERNEL_SIZE_CROPLAND_MAX}
+											step={KERNEL_SIZE_CROPLAND_STEP}
+										/>
+									</div>
+								)}
+							</Stack>
+						)}
 
 						<Group mt="xl">
 							<Button

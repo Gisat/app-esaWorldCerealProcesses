@@ -66,33 +66,33 @@ export const ProcessesTable = ({ data, loading, forceReloadList }: Props) => {
 	const rows = Array.isArray(data) ? (
 		data.map(
 			({
-			format,
-			createdIso,
-			status,
-			results,
-			key,
-			bbox,
-			timeRange,
-			oeoCollection,
-			oeoProcessId,
-			type,
-			collectionName,
-			seasonalModelZip,
-			orbitState,
-			postprocessMethodCroptype,
-			postprocessKernelSizeCroptype,
-			postprocessMethodCropland,
-			postprocessKernelSizeCropland,
-			postprocessMethod,
-			postprocessKernelSize,
-			title,
-			customProperties,
-			seasonIds,
-			seasonWindows,
-			croptypeHeadZip,
-			enableCroplandHead,
-			landcoverHeadZip,
-			maskCropland,
+				format,
+				createdIso,
+				status,
+				results,
+				key,
+				bbox,
+				timeRange,
+				oeoCollection,
+				oeoProcessId,
+				type,
+				collectionName,
+				seasonalModelZip,
+				orbitState,
+				postprocessMethodCroptype,
+				postprocessKernelSizeCroptype,
+				postprocessMethodCropland,
+				postprocessKernelSizeCropland,
+				postprocessMethod,
+				postprocessKernelSize,
+				title,
+				customProperties,
+				seasonIds,
+				seasonWindows,
+				croptypeHeadZip,
+				enableCroplandHead,
+				landcoverHeadZip,
+				maskCropland,
 			}) => (
 				<Record
 					key={key}
@@ -108,11 +108,7 @@ export const ProcessesTable = ({ data, loading, forceReloadList }: Props) => {
 					oeoProcessId={oeoProcessId}
 					forceReloadList={forceReloadList}
 					collectionName={collectionName}
-					model={
-						type === processTypes.product
-							? seasonalModelZip
-							: undefined
-					}
+					model={type === processTypes.product ? seasonalModelZip : undefined}
 					orbitState={orbitState}
 					postprocessMethodCroptype={postprocessMethodCroptype}
 					postprocessKernelSizeCroptype={postprocessKernelSizeCroptype}

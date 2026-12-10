@@ -44,10 +44,7 @@ describe('ProductResultsInfo', () => {
 	describe('Crop Type, Cropland Head disabled', () => {
 		it('renders only croptype bands with the season_id placeholder', () => {
 			renderWithMantine(
-				<ProductResultsInfo
-					oeoProcessId={customProductsProductTypes.cropType}
-					enableCroplandHead={false}
-				/>
+				<ProductResultsInfo oeoProcessId={customProductsProductTypes.cropType} enableCroplandHead={false} />
 			);
 			const text = getRenderedText();
 			expect(text).toMatch(/croptype_classification:<season_id>/);
@@ -57,20 +54,14 @@ describe('ProductResultsInfo', () => {
 
 		it('explicitly states that no cropland bands are included', () => {
 			renderWithMantine(
-				<ProductResultsInfo
-					oeoProcessId={customProductsProductTypes.cropType}
-					enableCroplandHead={false}
-				/>
+				<ProductResultsInfo oeoProcessId={customProductsProductTypes.cropType} enableCroplandHead={false} />
 			);
 			expect(screen.getByText(/No cropland classification or cropland probability bands/)).toBeInTheDocument();
 		});
 
 		it('does not mention cropland bands', () => {
 			renderWithMantine(
-				<ProductResultsInfo
-					oeoProcessId={customProductsProductTypes.cropType}
-					enableCroplandHead={false}
-				/>
+				<ProductResultsInfo oeoProcessId={customProductsProductTypes.cropType} enableCroplandHead={false} />
 			);
 			const text = getRenderedText();
 			expect(text).not.toMatch(/cropland_classification/);
@@ -141,7 +132,9 @@ describe('ProductResultsInfo', () => {
 					maskCropland={true}
 				/>
 			);
-			expect(screen.getByText(/Crop type predictions are masked using the predicted cropland extent/)).toBeInTheDocument();
+			expect(
+				screen.getByText(/Crop type predictions are masked using the predicted cropland extent/)
+			).toBeInTheDocument();
 		});
 
 		it('includes the NoCrop (254) value note on the croptype classification band', () => {
@@ -175,19 +168,14 @@ describe('ProductResultsInfo', () => {
 
 	describe('Defaults', () => {
 		it('treats missing enableCroplandHead as enabled (matches searchParams default)', () => {
-			renderWithMantine(
-				<ProductResultsInfo oeoProcessId={customProductsProductTypes.cropType} maskCropland={false} />
-			);
+			renderWithMantine(<ProductResultsInfo oeoProcessId={customProductsProductTypes.cropType} maskCropland={false} />);
 			const text = getRenderedText();
 			expect(text).toMatch(/cropland_classification/);
 		});
 
 		it('treats missing maskCropland as enabled (matches searchParams default)', () => {
 			renderWithMantine(
-				<ProductResultsInfo
-					oeoProcessId={customProductsProductTypes.cropType}
-					enableCroplandHead={true}
-				/>
+				<ProductResultsInfo oeoProcessId={customProductsProductTypes.cropType} enableCroplandHead={true} />
 			);
 			const text = getRenderedText();
 			// Both croptype classification and probability bands mention NoCrop (254)

@@ -18,8 +18,8 @@ const ProductResultsInfo = ({ oeoProcessId, enableCroplandHead, maskCropland }: 
 	const renderCroplandExtent = () => (
 		<>
 			<Text fw={500} mt="sm" mb={4} c="var(--textPrimaryColor)">
-				A 10 m crop extent product that identifies cropland and non-cropland pixels for the selected period.
-				The output contains the following bands:
+				A 10 m crop extent product that identifies cropland and non-cropland pixels for the selected period. The output
+				contains the following bands:
 			</Text>
 			<List type="unordered" spacing="xs" withPadding>
 				<List.Item>
@@ -38,8 +38,8 @@ const ProductResultsInfo = ({ oeoProcessId, enableCroplandHead, maskCropland }: 
 	const renderCropTypeNoCroplandHead = () => (
 		<>
 			<Text fw={500} mt="sm" mb={4} c="var(--textPrimaryColor)">
-				A 10 m crop type product that assigns a crop class to every pixel for each selected season. Because
-				cropland detection is disabled, crop type predictions are generated across the full area.
+				A 10 m crop type product that assigns a crop class to every pixel for each selected season. Because cropland
+				detection is disabled, crop type predictions are generated across the full area.
 			</Text>
 			<Text fw={500} mt="sm" mb={4} c="var(--textPrimaryColor)">
 				The output contains the following bands for each selected season:

@@ -13,5 +13,9 @@ export const dynamic = 'force-dynamic';
  * @returns {JSX.Element} The rendered component for step 3 of the process.
  */
 export default async function DownloadStep3() {
-	return <Suspense><CreateProductsStep3Client /></Suspense>;
+	return (
+		<Suspense>
+			<CreateProductsStep3Client />
+		</Suspense>
+	);
 }

@@ -25,9 +25,7 @@ export const DownloadOfficialProductsStepper = ({ children }: { children: React.
 	const pathname = usePathname();
 	const activeStep = Number(pathname.split('/').pop()) || 1;
 
-	const [{ collection, product, bbox, backgroundLayer }] = useQueryStates(
-		downloadOfficialProductsSearchParams
-	);
+	const [{ collection, product, bbox, backgroundLayer }] = useQueryStates(downloadOfficialProductsSearchParams);
 
 	const bboxArr = parseBbox(bbox);
 
@@ -52,10 +50,12 @@ export const DownloadOfficialProductsStepper = ({ children }: { children: React.
 	const setActive = (step: number) => {
 		const targetStep = step + 1;
 		if (targetStep === activeStep) return;
-		const href = serializeDownloadOfficialProductsSearchParams(
-			`/download-official-products/steps/${targetStep}`,
-			{ collection, product, bbox, backgroundLayer }
-		);
+		const href = serializeDownloadOfficialProductsSearchParams(`/download-official-products/steps/${targetStep}`, {
+			collection,
+			product,
+			bbox,
+			backgroundLayer,
+		});
 		router.push(href);
 	};
 

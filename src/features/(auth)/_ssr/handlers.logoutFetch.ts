@@ -1,8 +1,8 @@
-import { UsedAuthCookies, UsedAuthHeaders } from "@features/(shared)/ssr/ssr-auth/enums.auth";
+import { UsedAuthCookies, UsedAuthHeaders } from '@features/(shared)/ssr/ssr-auth/enums.auth';
 
 interface LogoutFetchProps {
-    identityServiceUrl: string,
-    browserCookies: any,
+	identityServiceUrl: string;
+	browserCookies: any;
 }
 
 /**
@@ -12,43 +12,34 @@ interface LogoutFetchProps {
  * @param props.browserCookies - Cookies from the browser request (Next.js ReadonlyRequestCookies)
  * @returns Promise that resolves when the notification is sent
  */
-export const fetchLogoutNotification = async (
-    props: LogoutFetchProps
-): Promise<void> => {
+export const fetchLogoutNotification = async (props: LogoutFetchProps): Promise<void> => {
+	const { browserCookies, identityServiceUrl } = props;
 
-    const { browserCookies, identityServiceUrl } = props;
+	// get session cookie from browser
+	const sessionCookie = (browserCookies as any).get(UsedAuthCookies.SESSION_ID);
 
-    // get session cookie from browser
-    const sessionCookie = (browserCookies as any).get(UsedAuthCookies.SESSION_ID);
+	if (!sessionCookie) console.warn('Logout: Missing SID from browser');
 
-    if (!sessionCookie)
-        console.warn("Logout: Missing SID from browser");
+	//prepare logout URL
+	const logoutUrl = `${identityServiceUrl}/oid/logout`;
 
-    //prepare logout URL
-    const logoutUrl = `${identityServiceUrl}/oid/logout`;
+	// prepare body for session exchange
+	const body = {
+		[UsedAuthHeaders.SESSION_ID]: sessionCookie?.value,
+	};
 
-    // prepare body for session exchange
-    const body = {
-        [UsedAuthHeaders.SESSION_ID]: sessionCookie?.value
-    }
+	// make notify POST request to backend for session exchange
+	try {
+		const response = await fetch(logoutUrl, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify(body),
+		});
 
-    // make notify POST request to backend for session exchange
-    try {
-        const response = await fetch(
-            logoutUrl,
-            {
-                method: "POST",
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(body),
-            }
-        )
-
-        if (!response.ok)
-            console.warn("Logout: Backend logout failed");
-    } catch (error: any) {
-        console.warn(`Logout: Backend logout failed: ${error["message"]}`);
-    }
-
+		if (!response.ok) console.warn('Logout: Backend logout failed');
+	} catch (error: any) {
+		console.warn(`Logout: Backend logout failed: ${error['message']}`);
+	}
 };

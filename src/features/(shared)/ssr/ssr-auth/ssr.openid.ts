@@ -33,12 +33,11 @@ export type OpenidResultBundle = {
  * @returns Set of functions to handle OpenID (OAuth2) operations using official openid library with server side environments
  */
 export const ssrOpenidContext = (clientId: string, issuerUrl: string, redirectUrl: string, clientSecret?: string) => {
-
 	function logOpenidError(label: string, error: unknown, detail?: Record<string, unknown>) {
 		loggyError(label, error instanceof Error ? error : String(error), {
 			message: messageFromError(error),
-			stack: (error instanceof Error) ? error.stack : 'no stack',
-			cause: (error instanceof Error) ? error.cause : 'no cause',
+			stack: error instanceof Error ? error.stack : 'no stack',
+			cause: error instanceof Error ? error.cause : 'no cause',
 			...detail,
 		});
 	}
@@ -49,21 +48,18 @@ export const ssrOpenidContext = (clientId: string, issuerUrl: string, redirectUr
 	 */
 	async function oidSetupIssuerConfiguration(): Promise<openid.Configuration> {
 		try {
-
 			console.debug('OIDC Setup Issuer Configuration:', { clientId, issuerUrl, redirectUrl });
 
 			// validate environment variables
-			if (!issuerUrl)
-				throw new SSROnlyError('OIDC ENV: Missing OID issuer URL');
+			if (!issuerUrl) throw new SSROnlyError('OIDC ENV: Missing OID issuer URL');
 
-			if (!clientId)
-				throw new SSROnlyError('OIDC ENV: Missing OID client ID');
+			if (!clientId) throw new SSROnlyError('OIDC ENV: Missing OID client ID');
 
 			if (!redirectUrl)
 				throw new SSROnlyError('OIDC ENV: Missing OID redirect url back to this app (OAuth2 callback path)');
 
 			// prepare Open ID Issuer client
-			const url = new URL(issuerUrl)
+			const url = new URL(issuerUrl);
 
 			console.debug('OIDC Discovering from URL:', url.toString());
 
@@ -90,7 +86,7 @@ export const ssrOpenidContext = (clientId: string, issuerUrl: string, redirectUr
 			const supportsPkce = oidConfig.serverMetadata().supportsPKCE();
 
 			// PKCE request protection
-			// 1. Random code from client app 
+			// 1. Random code from client app
 			const pkceCodeVerifier = openid.randomPKCECodeVerifier();
 
 			// 2. Create a Hash Challenge from the random code
@@ -109,17 +105,20 @@ export const ssrOpenidContext = (clientId: string, issuerUrl: string, redirectUr
 				code_challenge: codeChallenge,
 				code_challenge_method: 'S256',
 				state,
-				nonce
-			}
+				nonce,
+			};
 
 			console.debug('OIDC Authorization URL params before build:', parameters);
 
-			console.debug('OIDC PKCE Support:', supportsPkce ? 'advertised by issuer metadata' : 'not advertised by issuer metadata');
+			console.debug(
+				'OIDC PKCE Support:',
+				supportsPkce ? 'advertised by issuer metadata' : 'not advertised by issuer metadata'
+			);
 
 			console.debug('OIDC Build Authorization URL:', parameters);
 
 			// build authorisation URL to provider
-			const authorizationUrl = openid.buildAuthorizationUrl(oidConfig, parameters)
+			const authorizationUrl = openid.buildAuthorizationUrl(oidConfig, parameters);
 
 			console.debug('OIDC Auth URL:', authorizationUrl.toString());
 
@@ -129,8 +128,8 @@ export const ssrOpenidContext = (clientId: string, issuerUrl: string, redirectUr
 				checks: {
 					pkceCodeVerifier,
 					state,
-					nonce
-				}
+					nonce,
+				},
 			};
 		} catch (error: unknown) {
 			throw new SSROnlyError(`OIDC Build Authorization: Failed to build authorisation URL: ${messageFromError(error)}`);
@@ -138,26 +137,25 @@ export const ssrOpenidContext = (clientId: string, issuerUrl: string, redirectUr
 	}
 
 	/**
-	 * Try to obtain tokens from OpenID provider using authorization code grant flow, 
-	 * with detailed error logging in case of failure to help with debugging issues with OpenID provider responses 
+	 * Try to obtain tokens from OpenID provider using authorization code grant flow,
+	 * with detailed error logging in case of failure to help with debugging issues with OpenID provider responses
 	 * and callback URL parsing
-	 * @param oidConfig 
-	 * @param callbackUrl 
-	 * @param checks 
-	 * @returns 
+	 * @param oidConfig
+	 * @param callbackUrl
+	 * @param checks
+	 * @returns
 	 */
 	async function tryAuthorisationCode(
 		oidConfig: openid.Configuration,
 		callbackUrl: URL,
 		checks: openid.AuthorizationCodeGrantChecks
 	) {
-
 		/**
-		 * Build detailed string for logging in case of error in authorization code grant step, 
+		 * Build detailed string for logging in case of error in authorization code grant step,
 		 * to help with debugging issues with OpenID provider responses and callback URL parsing
-		 * @param callbackUrl 
-		 * @param checks 
-		 * @returns 
+		 * @param callbackUrl
+		 * @param checks
+		 * @returns
 		 */
 		function buildAuthorizationCodeGrantErrorDetail(
 			callbackUrl: URL,
@@ -186,17 +184,16 @@ export const ssrOpenidContext = (clientId: string, issuerUrl: string, redirectUr
 	}
 
 	/**
-	 * Handle the OpenID callback to obtain tokens and related information, 
+	 * Handle the OpenID callback to obtain tokens and related information,
 	 * with detailed error logging to help with debugging issues with OpenID provider responses and callback URL parsing
-	 * @param params 
-	 * @returns 
+	 * @param params
+	 * @returns
 	 */
 	async function handleAuthCallback(params: AuthCallbackParams): Promise<OpenidResultBundle> {
-
 		/**
 		 * Parse URL inyside the callback
 		 * @param params URL containing the params
-		 * @returns 
+		 * @returns
 		 */
 		function parseUrlInCallback(params: AuthCallbackParams): URL {
 			console.debug('OIDC Callback: Parsing callback URL and params', { params });
@@ -204,8 +201,7 @@ export const ssrOpenidContext = (clientId: string, issuerUrl: string, redirectUr
 
 			if (params.query) {
 				for (const [key, value] of params.query.entries()) {
-					if (value.length > 0)
-						callbackUrl.searchParams.set(key, value);
+					if (value.length > 0) callbackUrl.searchParams.set(key, value);
 				}
 			}
 
@@ -219,35 +215,27 @@ export const ssrOpenidContext = (clientId: string, issuerUrl: string, redirectUr
 		// setup OpenID configuration from context
 		const oidConfig = await oidSetupIssuerConfiguration();
 
-		// Parse URL from callback 
+		// Parse URL from callback
 		const currentCallbackUrl = parseUrlInCallback(params);
-		loggyInfo('OIDC Callback', "Parsed callback URL and Params", { url: currentCallbackUrl.toString() });
+		loggyInfo('OIDC Callback', 'Parsed callback URL and Params', { url: currentCallbackUrl.toString() });
 		console.log('OIDC Callback URL:', currentCallbackUrl.toString());
 
 		// Prepare Callback checks settings from the URL params
 		const checks: openid.AuthorizationCodeGrantChecks = { idTokenExpected: true };
 
-		if (typeof params.pkceCodeVerifier === 'string')
-			checks.pkceCodeVerifier = params.pkceCodeVerifier;
-		if (typeof params.expectedState === 'string')
-			checks.expectedState = params.expectedState;
-		if (typeof params.expectedNonce === 'string')
-			checks.expectedNonce = params.expectedNonce;
+		if (typeof params.pkceCodeVerifier === 'string') checks.pkceCodeVerifier = params.pkceCodeVerifier;
+		if (typeof params.expectedState === 'string') checks.expectedState = params.expectedState;
+		if (typeof params.expectedNonce === 'string') checks.expectedNonce = params.expectedNonce;
 
 		// Ask for tokens using OAuth2 Code flow step
 		const tokens = await tryAuthorisationCode(oidConfig, currentCallbackUrl, checks);
 
 		// do we have tokens and all values?
-		if (!tokens.access_token)
-			throw new SSROnlyError('Callback Handler: Missing OID information');
-		if (!tokens.refresh_token)
-			throw new SSROnlyError('Callback Handler: Missing OID information');
-		if (!tokens.id_token)
-			throw new SSROnlyError('Callback Handler: Missing OID information');
-		if (!clientId)
-			throw new SSROnlyError('Callback Handler: Missing client ID');
-		if (!issuerUrl)
-			throw new SSROnlyError('Callback Handler: Missing issuer URL');
+		if (!tokens.access_token) throw new SSROnlyError('Callback Handler: Missing OID information');
+		if (!tokens.refresh_token) throw new SSROnlyError('Callback Handler: Missing OID information');
+		if (!tokens.id_token) throw new SSROnlyError('Callback Handler: Missing OID information');
+		if (!clientId) throw new SSROnlyError('Callback Handler: Missing client ID');
+		if (!issuerUrl) throw new SSROnlyError('Callback Handler: Missing issuer URL');
 
 		// prepare OpenID output for route
 		return {
@@ -255,13 +243,12 @@ export const ssrOpenidContext = (clientId: string, issuerUrl: string, redirectUr
 			refresh_token: tokens.refresh_token,
 			id_token: tokens.id_token,
 			client_id: clientId,
-			issuer_url: issuerUrl
-		}
-	};
+			issuer_url: issuerUrl,
+		};
+	}
 
 	async function handleLogout(logoutUrl: Unsure<string>) {
-		if (!logoutUrl)
-			throw new SSROnlyError('Missing URL for logout');
+		if (!logoutUrl) throw new SSROnlyError('Missing URL for logout');
 
 		return { logoutUrl };
 	}
@@ -271,4 +258,4 @@ export const ssrOpenidContext = (clientId: string, issuerUrl: string, redirectUr
 		handleAuthCallback,
 		handleLogout,
 	};
-}
+};

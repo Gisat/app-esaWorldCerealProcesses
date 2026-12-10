@@ -1,7 +1,4 @@
-import {
-	fromProcessParamsSchema,
-	generateStep1Schema,
-} from '@features/(processes)/_constants/validation';
+import { fromProcessParamsSchema, generateStep1Schema } from '@features/(processes)/_constants/validation';
 
 const ZIP_URL_ERROR =
 	'URL not valid (must be a valid http(s) URL whose path or a query parameter points to a .zip file)';

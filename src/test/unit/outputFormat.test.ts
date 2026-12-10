@@ -1,8 +1,5 @@
 import { SUPPORTED_OUTPUT_FORMAT } from '@features/(processes)/_constants/defaults';
-import {
-	fromCollectionParamsSchema,
-	fromProcessParamsSchema,
-} from '@features/(processes)/_constants/validation';
+import { fromCollectionParamsSchema, fromProcessParamsSchema } from '@features/(processes)/_constants/validation';
 
 describe('output format configuration', () => {
 	it('uses GeoTIFF as the backend-supported output format', () => {

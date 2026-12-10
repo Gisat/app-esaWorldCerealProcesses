@@ -1,148 +1,152 @@
 a {
-    color: var(--textAccentedColor);
+	color: var(--textAccentedColor);
 }
 
 body.esaWorldCerealProcesses {
-  font-family: var(--headingsFontFamily), sans-serif;
-  color: var(--textPrimaryColor);
-  background: var(--base950);
+	font-family: var(--headingsFontFamily), sans-serif;
+	color: var(--textPrimaryColor);
+	background: var(--base950);
 }
 
 input {
-  accent-color: var(--accent400);
+	accent-color: var(--accent400);
 }
 
 /* Home */
 .worldCereal-Home {
-  padding-top: 1rem;
+	padding-top: 1rem;
 }
-
 
 /* width */
 ::-webkit-scrollbar {
-  width: 5px;
+	width: 5px;
 }
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background: transparent;
+	background: transparent;
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: var(--base600);
-  border-radius: 5px;
+	background: var(--base600);
+	border-radius: 5px;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--base500);
+	background: var(--base500);
 }
 
 /* Content */
 .worldCereal-appContent {
-  max-width: var(--pageWidth);
-  margin: 0 auto;
-    padding-bottom: 1rem;
+	max-width: var(--pageWidth);
+	margin: 0 auto;
+	padding-bottom: 1rem;
 }
 
 /* Buttons */
 .esaWorldCerealProcesses .worldCereal-Button {
-  height: 2rem;
+	height: 2rem;
 
-  span {
-    color: var(--textInvertedColor);
-    font-size: var(--font-size-md);
-    font-family: var(--labelsFontFamily), sans-serif;
-    font-weight: 600;
-  }
+	span {
+		color: var(--textInvertedColor);
+		font-size: var(--font-size-md);
+		font-family: var(--labelsFontFamily), sans-serif;
+		font-weight: 600;
+	}
 
-  &.is-disabled {
-    background: var(--disabledBackgroundColor);
+	&.is-disabled {
+		background: var(--disabledBackgroundColor);
 
-    span {
-      color: var(--textDisabledColor);
-    }
-  }
+		span {
+			color: var(--textDisabledColor);
+		}
+	}
 
-  &.is-ghost {
-    border: 1px solid var(--borderLightColor);
-  }
+	&.is-ghost {
+		border: 1px solid var(--borderLightColor);
+	}
 
-  &.is-secondary{
-    span {
-      color: var(--textPrimaryColor);
-    }
-  }
+	&.is-secondary {
+		span {
+			color: var(--textPrimaryColor);
+		}
+	}
 }
 
 /* Select */
-.worldCereal-appContent .worldCereal-Select, .worldCereal-appContent .worldCereal-Input {
-  font-family: var(--headingsFontFamily) sans-serif;
+.worldCereal-appContent .worldCereal-Select,
+.worldCereal-appContent .worldCereal-Input {
+	font-family: var(--headingsFontFamily) sans-serif;
 	width: 20rem;
 	max-width: 25rem;
 
-  .mantine-Select-input, .mantine-TextInput-input, .mantine-NumberInput-input {
-    font-family: var(--headingsFontFamily) sans-serif;
-  }
+	.mantine-Select-input,
+	.mantine-TextInput-input,
+	.mantine-NumberInput-input {
+		font-family: var(--headingsFontFamily) sans-serif;
+	}
 
-  .mantine-Select-label, .mantine-InputWrapper-label, .mantine-NumberInput-label {
-    font-weight: bold;
-  }
+	.mantine-Select-label,
+	.mantine-InputWrapper-label,
+	.mantine-NumberInput-label {
+		font-weight: bold;
+	}
 }
 
 .worldCereal-appContent .worldCereal-Input .mantine-InputWrapper-description {
-  padding-bottom: 5px;
+	padding-bottom: 5px;
 }
 
 .mantine-InputWrapper-description {
-  color: var(--textSecondaryColor);
+	color: var(--textSecondaryColor);
 }
 
 .esaWorldCerealProcesses .mantine-Select-option {
-  color: var(--textInvertedColor);
+	color: var(--textInvertedColor);
 }
 
 /* Modals */
 .esaWorldCerealProcesses .worldCereal-Modal .mantine-Modal-content {
-  background: var(--lightBackgroundColor);
-  border: 1px solid var(--borderPrimaryColor);
-  padding: 1rem;
+	background: var(--lightBackgroundColor);
+	border: 1px solid var(--borderPrimaryColor);
+	padding: 1rem;
 }
 
 .esaWorldCerealProcesses .worldCereal-Modal .mantine-Modal-header {
-  background: var(--lightBackgroundColor);
+	background: var(--lightBackgroundColor);
 }
 
 .esaWorldCerealProcesses .worldCereal-Modal .mantine-Modal-close:hover {
-  background-color: transparent;
+	background-color: transparent;
 }
 
 .esaWorldCerealProcesses .worldCereal-Modal .mantine-Modal-title {
-  font-size: var(--font-size-lg);
+	font-size: var(--font-size-lg);
 }
 
 /* Stepper */
 .worldCereal-appContent .worldCereal-Stepper {
-  .mantine-Stepper-stepLabel {
-    font-weight: bold;
-    font-size: var(--font-size-md);
-  }
+	.mantine-Stepper-stepLabel {
+		font-weight: bold;
+		font-size: var(--font-size-md);
+	}
 
-  .mantine-Stepper-content {
-    padding-top: 2rem;
-  }
+	.mantine-Stepper-content {
+		padding-top: 2rem;
+	}
 }
 
 /* Radio */
 .worldCereal-Radio {
 	font-family: var(--headingsFontFamily) sans-serif;
 
-  .mantine-Radio-label {
-    font-family: var(--headingsFontFamily) sans-serif;
-  };
+	.mantine-Radio-label {
+		font-family: var(--headingsFontFamily) sans-serif;
+	}
 
-  .mantine-RadioGroup-label {
-    font-weight: bold;
-  };
+	.mantine-RadioGroup-label {
+		font-weight: bold;
+	}
 }

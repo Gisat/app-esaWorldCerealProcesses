@@ -1,6 +1,6 @@
 .mapBackgroundLayers {
-	bottom: .6rem; 
-	right: .4rem;
+	bottom: 0.6rem;
+	right: 0.4rem;
 	position: absolute;
 	display: flex;
 	flex-direction: row;
@@ -24,11 +24,11 @@
 .mapBackgroundLayers-container {
 	background-color: var(--base0);
 	padding: 1rem;
-	border-radius: .25rem .25rem 0 .25rem;
+	border-radius: 0.25rem 0.25rem 0 0.25rem;
 }
 
 .mapBackgroundLayers-connector {
-	margin-right: .4rem;
+	margin-right: 0.4rem;
 	width: 0;
 	height: 0;
 	border-top: 17px solid transparent;
@@ -37,7 +37,7 @@
 }
 
 .mapBackgroundLayers-layerControl {
-	gap: .25rem;
+	gap: 0.25rem;
 	color: var(--base500);
 	font-size: 1rem;
 	display: flex;
@@ -60,7 +60,7 @@
 	background-repeat: no-repeat;
 	background-size: cover;
 	outline: 1px solid var(--base950);
-	border-radius: .25rem;
+	border-radius: 0.25rem;
 }
 
 .mapBackgroundLayers-layerControl.is-active .mapBackgroundLayers-bgLayerImage {

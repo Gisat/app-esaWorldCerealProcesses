@@ -38,15 +38,13 @@ export async function GET(req: NextRequest) {
 
 		// get auth context and handle tokens from OpenID provider
 		const auth = ssrOpenidContext(clientIdRaw, issuerUrlRaw, redirectUrl);
-		const openidBundle = await auth.handleAuthCallback(
-			{
-				currentUrl: new URL(redirectUrl),
-				query: req.nextUrl.searchParams,
-				pkceCodeVerifier,
-				expectedState: state,
-				expectedNonce: nonce,
-			}
-		);
+		const openidBundle = await auth.handleAuthCallback({
+			currentUrl: new URL(redirectUrl),
+			query: req.nextUrl.searchParams,
+			pkceCodeVerifier,
+			expectedState: state,
+			expectedNonce: nonce,
+		});
 
 		// build URL to redirect back to FE app
 		const parsedRedirectUrl = new URL(redirectUrl as string);
@@ -69,7 +67,7 @@ export async function GET(req: NextRequest) {
 		// - build exchange URL at identity service
 		const identityUrl = process.env.PID_URL;
 		if (!identityUrl) {
-			throw new ServerError("Missing PID URL in environment variables")
+			throw new ServerError('Missing PID URL in environment variables');
 		}
 
 		const exchangeUrl = `${identityUrl}/sessions/exchange/tokens`;
@@ -79,7 +77,12 @@ export async function GET(req: NextRequest) {
 
 		// set sessions ID as Same Site HTTP Cookie
 		feRedirect.cookies.delete(UsedAuthCookies.SESSION_ID);
-		feRedirect.cookies.set(UsedAuthCookies.SESSION_ID, sessionId, { httpOnly: true, secure: secureCookie, sameSite: 'lax', path: '/' });
+		feRedirect.cookies.set(UsedAuthCookies.SESSION_ID, sessionId, {
+			httpOnly: true,
+			secure: secureCookie,
+			sameSite: 'lax',
+			path: '/',
+		});
 
 		// delete OIDC checks from cookies
 		feRedirect.cookies.delete(UsedAuthCookies.OIDC_STATE);

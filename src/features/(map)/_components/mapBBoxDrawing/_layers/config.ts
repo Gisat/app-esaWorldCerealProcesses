@@ -1,11 +1,11 @@
-import { PathStyleExtension } from "@deck.gl/extensions";
+import { PathStyleExtension } from '@deck.gl/extensions';
 
 // Define individual configuration properties for availableAreaLayer
 export const AVAILABLE_AREA_LAYER_ID: string = 'mapBBoxDrawing-availableArea';
-export const AVAILABLE_AREA_LAYER_FEATURE_COLLECTION_TYPE: string = "FeatureCollection";
-export const AVAILABLE_AREA_LAYER_FEATURE_TYPE: string = "Feature";
-export const AVAILABLE_AREA_LAYER_FEATURE_NAME: string = "availableArea-lines";
-export const AVAILABLE_AREA_LAYER_GEOMETRY_TYPE: string = "Polygon";
+export const AVAILABLE_AREA_LAYER_FEATURE_COLLECTION_TYPE: string = 'FeatureCollection';
+export const AVAILABLE_AREA_LAYER_FEATURE_TYPE: string = 'Feature';
+export const AVAILABLE_AREA_LAYER_FEATURE_NAME: string = 'availableArea-lines';
+export const AVAILABLE_AREA_LAYER_GEOMETRY_TYPE: string = 'Polygon';
 export const AVAILABLE_AREA_LAYER_STROKED: boolean = true;
 export const AVAILABLE_AREA_LAYER_FILLED: boolean = true;
 export const AVAILABLE_AREA_LAYER_POINT_RADIUS_MIN_PIXELS: number = 4;
@@ -23,13 +23,13 @@ export const AVAILABLE_AREA_LAYER_EXTENSIONS: PathStyleExtension[] = [new PathSt
 
 // Define individual configuration properties for bboxLayer
 export const BBOX_LAYER_ID: string = 'bboxLayer';
-export const BBOX_LAYER_FEATURE_COLLECTION_TYPE: string = "FeatureCollection";
-export const BBOX_LAYER_FEATURE_TYPE: string = "Feature";
-export const BBOX_LAYER_FEATURE_NAME_POLYGON: string = "bboxLayer-polygon";
-export const BBOX_LAYER_FEATURE_NAME_POINT: string = "bboxLayer-point";
-export const BBOX_LAYER_GEOMETRY_TYPE_POLYGON: string = "Polygon";
-export const BBOX_LAYER_GEOMETRY_TYPE_POINT: string = "Point";
-export const BBOX_LAYER_GEOMETRY_TYPE_MULTILINESTRING: string = "MultiLineString";
+export const BBOX_LAYER_FEATURE_COLLECTION_TYPE: string = 'FeatureCollection';
+export const BBOX_LAYER_FEATURE_TYPE: string = 'Feature';
+export const BBOX_LAYER_FEATURE_NAME_POLYGON: string = 'bboxLayer-polygon';
+export const BBOX_LAYER_FEATURE_NAME_POINT: string = 'bboxLayer-point';
+export const BBOX_LAYER_GEOMETRY_TYPE_POLYGON: string = 'Polygon';
+export const BBOX_LAYER_GEOMETRY_TYPE_POINT: string = 'Point';
+export const BBOX_LAYER_GEOMETRY_TYPE_MULTILINESTRING: string = 'MultiLineString';
 export const BBOX_LAYER_FILLED: boolean = true;
 export const BBOX_LAYER_POINT_TYPE: string = 'circle';
 export const BBOX_LAYER_POINT_RADIUS_MIN_PIXELS: number = 3.5;

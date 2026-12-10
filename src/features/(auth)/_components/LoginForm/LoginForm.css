@@ -1,12 +1,12 @@
 .ptr-LoginForm {
-    display: flex;
-    align-items: center;
+	display: flex;
+	align-items: center;
 }
 
 .ptr-LoginForm-title {
-    margin: 0;
+	margin: 0;
 }
 
 .ptr-LoginForm-content {
-    margin-top: 1rem;
+	margin-top: 1rem;
 }

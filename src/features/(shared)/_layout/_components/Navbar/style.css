@@ -1,7 +1,7 @@
 .worldCereal-Navbar {
-    margin-top: .5rem;
+	margin-top: 0.5rem;
 }
 
 .worldCereal-Navbar-list:before {
-    border: 1px solid var(--borderPrimaryColor);
+	border: 1px solid var(--borderPrimaryColor);
 }

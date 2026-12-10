@@ -1,10 +1,4 @@
-import {
-	createSerializer,
-	parseAsBoolean,
-	parseAsInteger,
-	parseAsString,
-	parseAsStringLiteral,
-} from 'nuqs/server';
+import { createSerializer, parseAsBoolean, parseAsInteger, parseAsString, parseAsStringLiteral } from 'nuqs/server';
 import formParams from './formParams';
 import {
 	DEFAULT_CROP_TYPE_MODEL_TYPE,
@@ -16,11 +10,20 @@ import {
 	DEFAULT_POSTPROCESS_METHOD_CROPTYPE,
 } from '@features/(processes)/_constants/defaults';
 
-const processIdValues = formParams.processId.options.filter((o) => !o.disabled).map((o) => o.value) as [string, ...string[]];
+const processIdValues = formParams.processId.options.filter((o) => !o.disabled).map((o) => o.value) as [
+	string,
+	...string[],
+];
 const orbitStateValues = formParams.orbitState.options.map((o) => o.value) as [string, ...string[]];
-const postprocessMethodCroptypeValues = formParams.postprocessMethodCroptype.options.map((o) => o.value) as [string, ...string[]];
+const postprocessMethodCroptypeValues = formParams.postprocessMethodCroptype.options.map((o) => o.value) as [
+	string,
+	...string[],
+];
 const cropTypeModelTypeValues = formParams.cropTypeModelType.options.map((o) => o.value) as [string, ...string[]];
-const postprocessMethodCroplandValues = formParams.postprocessMethodCropland.options.map((o) => o.value) as [string, ...string[]];
+const postprocessMethodCroplandValues = formParams.postprocessMethodCropland.options.map((o) => o.value) as [
+	string,
+	...string[],
+];
 
 /**
  * Shared parser map for generate-custom-products. Used by:
@@ -38,14 +41,18 @@ export const generateCustomProductsSearchParams = {
 	backgroundLayer: parseAsString,
 	endDate: parseAsString.withDefault(DEFAULT_END_DATE),
 	orbitState: parseAsStringLiteral(orbitStateValues).withDefault(DEFAULT_ORBIT_STATE),
-	postprocessMethodCroptype: parseAsStringLiteral(postprocessMethodCroptypeValues).withDefault(DEFAULT_POSTPROCESS_METHOD_CROPTYPE),
+	postprocessMethodCroptype: parseAsStringLiteral(postprocessMethodCroptypeValues).withDefault(
+		DEFAULT_POSTPROCESS_METHOD_CROPTYPE
+	),
 	postprocessKernelSizeCroptype: parseAsInteger.withDefault(DEFAULT_POSTPROCESS_KERNEL_SIZE_CROPTYPE),
 	seasonalModelZip: parseAsString,
 	enableCroplandHead: parseAsBoolean.withDefault(true),
 	landcoverHeadZip: parseAsString,
 	croptypeHeadZip: parseAsString,
 	maskCropland: parseAsBoolean.withDefault(true),
-	postprocessMethodCropland: parseAsStringLiteral(postprocessMethodCroplandValues).withDefault(DEFAULT_POSTPROCESS_METHOD_CROPLAND),
+	postprocessMethodCropland: parseAsStringLiteral(postprocessMethodCroplandValues).withDefault(
+		DEFAULT_POSTPROCESS_METHOD_CROPLAND
+	),
 	postprocessKernelSizeCropland: parseAsInteger.withDefault(DEFAULT_POSTPROCESS_KERNEL_SIZE_CROPLAND),
 	customSeasonId: parseAsString,
 	selectedPeriodId: parseAsString,

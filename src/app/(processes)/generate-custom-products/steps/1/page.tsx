@@ -13,5 +13,9 @@ export const dynamic = 'force-dynamic';
  * @returns {JSX.Element} The rendered component for step 1 of the process.
  */
 export default async function CreateProductsStep1() {
-	return <Suspense><CreateProductsStep1Client /></Suspense>;
+	return (
+		<Suspense>
+			<CreateProductsStep1Client />
+		</Suspense>
+	);
 }

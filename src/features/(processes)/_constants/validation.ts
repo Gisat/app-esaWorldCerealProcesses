@@ -22,7 +22,9 @@ import {
 // nuqs returns `null` for unset params, but Zod `.default()` only applies to `undefined`.
 // This converts all null values to undefined so Zod defaults apply consistently.
 
-export function nullsToUndefined<T extends Record<string, unknown>>(obj: T): { [K in keyof T]: T[K] extends null ? undefined : T[K] } {
+export function nullsToUndefined<T extends Record<string, unknown>>(
+	obj: T
+): { [K in keyof T]: T[K] extends null ? undefined : T[K] } {
 	const result = {} as Record<string, unknown>;
 	for (const [key, value] of Object.entries(obj)) {
 		result[key] = value === null ? undefined : value;
@@ -72,9 +74,7 @@ const zipUrl = z
 		'URL not valid (must be a valid http(s) URL whose path or a query parameter points to a .zip file)'
 	);
 
-const seasonId = z
-	.string()
-	.regex(/^[a-zA-Z0-9_-]+$/, 'Only letters, numbers, underscores, and hyphens are allowed');
+const seasonId = z.string().regex(/^[a-zA-Z0-9_-]+$/, 'Only letters, numbers, underscores, and hyphens are allowed');
 
 const dateString = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Must be a valid date (YYYY-MM-DD)');
 
@@ -86,8 +86,8 @@ const kernelSize = z
 	.refine((n) => n % 2 === 1, 'Must be an odd integer');
 
 // Server-side variant: URL search params arrive as strings, so coerce to number first.
-const serverKernelSize = z
-	.coerce.number()
+const serverKernelSize = z.coerce
+	.number()
 	.int()
 	.min(KERNEL_SIZE_CROPTYPE_MIN)
 	.max(KERNEL_SIZE_CROPTYPE_MAX)
@@ -95,38 +95,32 @@ const serverKernelSize = z
 
 // --- BBox (validated as comma-separated string) ---
 
-export const bboxString = z
-	.string()
-	.refine(
-		(val) => {
-			const parts = val.split(',').map(Number);
-			if (parts.length !== 4 || parts.some((p) => !Number.isFinite(p))) return false;
-			const [west, south, east, north] = parts;
-			return (
-				west >= -180 &&
-				west <= 180 &&
-				south >= -90 &&
-				south <= 90 &&
-				east >= -180 &&
-				east <= 180 &&
-				north >= -90 &&
-				north <= 90
-			);
-		},
-		'Must be 4 comma-separated numbers: west,south,east,north within valid coordinate ranges'
+export const bboxString = z.string().refine((val) => {
+	const parts = val.split(',').map(Number);
+	if (parts.length !== 4 || parts.some((p) => !Number.isFinite(p))) return false;
+	const [west, south, east, north] = parts;
+	return (
+		west >= -180 &&
+		west <= 180 &&
+		south >= -90 &&
+		south <= 90 &&
+		east >= -180 &&
+		east <= 180 &&
+		north >= -90 &&
+		north <= 90
 	);
+}, 'Must be 4 comma-separated numbers: west,south,east,north within valid coordinate ranges');
 
 // --- Flow 1: Generate Custom Products (Step 1) ---
 
-export const generateStep1Schema = z
-	.object({
-		processId: ProcessId,
-		cropTypeModelType: CropTypeModelType.default(DEFAULT_CROP_TYPE_MODEL_TYPE),
-		seasonalModelZip: z.union([z.literal(''), zipUrl]).default(DEFAULT_SEASONAL_MODEL_ZIP),
-		enableCroplandHead: z.boolean().default(DEFAULT_ENABLE_CROPLAND_HEAD),
-		landcoverHeadZip: z.union([z.literal(''), zipUrl]).default(DEFAULT_LANDCOVER_HEAD_ZIP),
-		croptypeHeadZip: z.union([z.literal(''), zipUrl]).default(DEFAULT_CROPTYPE_HEAD_ZIP),
-	});
+export const generateStep1Schema = z.object({
+	processId: ProcessId,
+	cropTypeModelType: CropTypeModelType.default(DEFAULT_CROP_TYPE_MODEL_TYPE),
+	seasonalModelZip: z.union([z.literal(''), zipUrl]).default(DEFAULT_SEASONAL_MODEL_ZIP),
+	enableCroplandHead: z.boolean().default(DEFAULT_ENABLE_CROPLAND_HEAD),
+	landcoverHeadZip: z.union([z.literal(''), zipUrl]).default(DEFAULT_LANDCOVER_HEAD_ZIP),
+	croptypeHeadZip: z.union([z.literal(''), zipUrl]).default(DEFAULT_CROPTYPE_HEAD_ZIP),
+});
 
 // --- Flow 1: Generate Custom Products (Step 2) ---
 
