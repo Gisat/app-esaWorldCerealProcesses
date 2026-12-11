@@ -1,4 +1,4 @@
-import { handleRouteError } from '@gisatcz/ptr-fe-core/globals';
+import { handleRouteError } from '@features/(shared)/_utils/httpErrors';
 import { NextRequest, NextResponse } from 'next/server';
 import { loggyWarn } from '@gisatcz/ptr-be-core/node';
 import { ssrOpenidContext } from '@features/(shared)/ssr/ssr-auth/ssr.openid';

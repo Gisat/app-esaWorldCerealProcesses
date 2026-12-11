@@ -1,7 +1,5 @@
 import { Nullable } from '@features/(shared)/_logic/types.universal';
-import { ErrorBehavior } from '@gisatcz/ptr-fe-core/globals';
-import { HttpStatusCode } from '@gisatcz/ptr-fe-core/globals';
-import { BaseHttpError } from '@gisatcz/ptr-fe-core/globals';
+import { BaseHttpError, ErrorBehavior, HttpStatusCode } from '@features/(shared)/_utils/httpErrors';
 import { UsedAuthCookies, UsedAuthHeaders } from '@features/(shared)/ssr/ssr-auth/enums.auth';
 
 // Define the interface for the properties of the fetchWithSessions function

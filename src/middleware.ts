@@ -1,7 +1,7 @@
 import { fetchWithSessions } from '@features/(auth)/_ssr/handlers.sessionFetch';
 import { getRequireSessionId } from '@features/(auth)/_utils/requireSessionId';
 import { UsedAuthCookies } from '@features/(shared)/ssr/ssr-auth/enums.auth';
-import { handleRouteError } from '@gisatcz/ptr-fe-core/globals';
+import { handleRouteError } from '@features/(shared)/_utils/httpErrors';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
