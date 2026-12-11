@@ -6,7 +6,7 @@ import { LayersList } from '@deck.gl/core';
 import DeckGL from '@deck.gl/react';
 import { TileLayer } from '@deck.gl/geo-layers';
 import { BitmapLayer } from '@deck.gl/layers';
-import { faro } from '@grafana/faro-web-sdk';
+import { faro, isInternalFaroOnGlobalObject } from '@grafana/faro-web-sdk';
 import BackgroundLayersControl from '../mapBackgroundLayers/BackgroundLayersControl';
 import { getBackgroundLayers } from '../mapBackgroundLayers/backgroundLayers.js';
 import { useCartoApiKey } from '../mapBackgroundLayers/CartoApiKeyProvider.client';
@@ -25,7 +25,7 @@ let lastTileErrorReportAt = 0;
  * @param {unknown} error - The tile loading error.
  */
 const reportTileError = (error: unknown) => {
-	if (!faro.api) {
+	if (!isInternalFaroOnGlobalObject()) {
 		console.error(error);
 		return;
 	}
