@@ -12,14 +12,11 @@ const __dirname = dirname(__filename);
 const nextConfig = {
 	output: 'standalone',
 	// reactStrictMode: false,
-	// transpilePackages: ['ptr-fe-core'],
 	turbopack: {
 		root: __dirname,
 		// resolveConditions: ['browser', 'module', 'main', 'import', 'default'],
 		// root: path.resolve(__dirname, '..'),
 		// resolveAlias: {
-		// 	'@gisatcz/ptr-fe-core/': '../ptr-fe-core/src' + '/',
-		// 	'@gisatcz/ptr-fe-core/styles': '../ptr-fe-core/src/client/styles.css',
 		// 	'@mantine/core': './node_modules/@mantine/core',
 		// 	'@mantine/charts': './node_modules/@mantine/charts',
 		// 	'@deck.gl/core': './node_modules/@deck.gl/core',
@@ -43,7 +40,6 @@ const nextConfig = {
 		return config;
 	},
 	// reactStrictMode: true,
-	// transpilePackages: ['@gisatcz/ptr-fe-core'],
 	// compiler: {
 	// 	removeConsole: process.env.NODE_ENV === 'production',
 	// },

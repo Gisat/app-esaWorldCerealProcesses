@@ -7,7 +7,6 @@ import type { Metadata } from 'next';
 import React from 'react';
 /** Import of style files */
 import '@features/styles/index.css';
-import '@gisatcz/ptr-fe-core/client/styles';
 import '@mantine/core/styles.css';
 import '@mantine/dates/styles.css';
 import './index.css';
