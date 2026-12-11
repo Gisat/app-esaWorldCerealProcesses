@@ -13,8 +13,6 @@ import '@mantine/dates/styles.css';
 import './index.css';
 
 import { Header } from '@features/(shared)/_layout/_components/Header';
-// TODO uncomment when Faro is ready for react 19
-// import FaroFrontendMonitoring from '../features/(grafana)/_components/FaroFrontendMonitoring';
 import { InstanceWarningServer } from '@features/(shared)/_components/InstanceWarning/InstanceWarning.server';
 import { CartoApiKeyProvider } from '@features/(map)/_components/mapBackgroundLayers/CartoApiKeyProvider.server';
 
@@ -55,7 +53,6 @@ export default function RootLayout({
 				<NuqsAdapter>
 					{showInstanceWarning ? <InstanceWarningServer fullWindow={instanceWarningFullWindow} /> : null}
 					<FaroClientServer />
-					{/*<FaroFrontendMonitoring envUrl="/api/faro" />*/}
 					<CartoApiKeyProvider>
 						<MantineProvider>
 							<AppShell withBorder={false} padding={0} className={'worldCereal-appContent'}>
