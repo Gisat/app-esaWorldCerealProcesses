@@ -1,8 +1,6 @@
 import { fetchWithSessions } from '@features/(auth)/_ssr/handlers.sessionFetch';
 import { getRequireSessionId } from '@features/(auth)/_utils/requireSessionId';
-import { ErrorBehavior } from '@gisatcz/ptr-fe-core/globals';
-import { handleRouteError } from '@gisatcz/ptr-fe-core/globals';
-import { BaseHttpError } from '@gisatcz/ptr-fe-core/globals';
+import { BaseHttpError, ErrorBehavior, handleRouteError } from '@features/(shared)/_utils/httpErrors';
 import { NextRequest, NextResponse } from 'next/server';
 import { loggyError, loggyWarn } from '@gisatcz/ptr-be-core/node';
 import { UsedAuthCookies } from '@features/(shared)/ssr/ssr-auth/enums.auth';

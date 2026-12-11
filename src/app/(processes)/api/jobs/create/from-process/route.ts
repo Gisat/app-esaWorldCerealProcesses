@@ -1,9 +1,7 @@
 import { fetchWithSessions } from '@features/(auth)/_ssr/handlers.sessionFetch';
 import { NextRequest, NextResponse } from 'next/server';
 import getNamespaceByProcessId from '@features/(processes)/_utils/namespaceByProcessId';
-import { handleRouteError } from '@gisatcz/ptr-fe-core/globals';
-import { ErrorBehavior } from '@gisatcz/ptr-fe-core/globals';
-import { BaseHttpError } from '@gisatcz/ptr-fe-core/globals';
+import { BaseHttpError, ErrorBehavior, handleRouteError } from '@features/(shared)/_utils/httpErrors';
 import getBoundaryDates from '@features/(processes)/_utils/boundaryDates';
 import { transformDate } from '@features/(processes)/_utils/transformDate';
 import { getRequireSessionId } from '@features/(auth)/_utils/requireSessionId';

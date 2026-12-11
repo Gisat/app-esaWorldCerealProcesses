@@ -1,7 +1,7 @@
 import { ssrOpenidContext } from '@features/(shared)/ssr/ssr-auth/ssr.openid';
 import { UsedAuthCookies } from '@features/(shared)/ssr/ssr-auth/enums.auth';
 import { fetchExchangeTokensForSessionId } from '@features/(shared)/ssr/ssr-auth/ssr.callbackFetch';
-import { handleRouteError } from '@gisatcz/ptr-fe-core/globals';
+import { handleRouteError } from '@features/(shared)/_utils/httpErrors';
 import { NextRequest, NextResponse } from 'next/server';
 import { loggyWarn, ServerError } from '@gisatcz/ptr-be-core/node';
 
