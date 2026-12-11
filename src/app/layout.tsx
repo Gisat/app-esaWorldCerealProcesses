@@ -1,5 +1,5 @@
 import { MantineProvider } from '@features/(shared)/_components/providers/MantineProvider/MantineProvider';
-import FaroClient from '@features/(shared)/_components/providers/grafana/FaroClient';
+import { FaroClientServer } from '@features/(shared)/_components/providers/grafana/FaroClient.server';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { AppShell, AppShellMain, rem } from '@mantine/core';
 import { Roboto, Sen } from 'next/font/google';
@@ -54,7 +54,7 @@ export default function RootLayout({
 			<body className={`esaWorldCerealProcesses`}>
 				<NuqsAdapter>
 					{showInstanceWarning ? <InstanceWarningServer fullWindow={instanceWarningFullWindow} /> : null}
-					<FaroClient />
+					<FaroClientServer />
 					{/*<FaroFrontendMonitoring envUrl="/api/faro" />*/}
 					<CartoApiKeyProvider>
 						<MantineProvider>
