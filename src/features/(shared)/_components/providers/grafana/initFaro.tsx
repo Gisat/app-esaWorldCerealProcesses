@@ -1,24 +1,26 @@
-import { getWebInstrumentations, initializeFaro, faro } from '@grafana/faro-web-sdk';
+import { faro, getWebInstrumentations, initializeFaro, isInternalFaroOnGlobalObject } from '@grafana/faro-web-sdk';
 import { TracingInstrumentation } from '@grafana/faro-web-tracing';
 
 /**
  * Initializes the Faro SDK for application monitoring and tracing.
  *
- * This function configures the Faro SDK with the following settings:
- * - `url`: The collector endpoint for sending telemetry data.
- * - `app`: Metadata about the application, including its name.
- * - `instrumentations`: A list of instrumentations to enable, including default web telemetry and tracing.
+ * The collector URL comes from the required `FARO_URL` environment variable; the
+ * server component validates it and passes it down, so this module never reads
+ * `process.env`. Initialization is idempotent: when the SDK is already
+ * initialized (for example after a React strict-mode effect replay) the
+ * existing singleton is returned.
  *
- * Note: The collector URL is hardcoded and should be moved to environment variables for better configurability.
+ * @param {string} url - Grafana Faro collector URL, validated from `FARO_URL`.
+ * @returns {typeof faro} The initialized Faro singleton.
  */
-export function initFaro() {
-	if (faro.api) {
+export function initFaro(url: string) {
+	if (isInternalFaroOnGlobalObject()) {
 		return faro;
 	}
 
 	initializeFaro({
 		// The URL of the Faro collector to which telemetry data will be sent.
-		url: 'https://faro-collector-prod-us-central-0.grafana.net/collect/7894d9033ca0fbdef8abefb07e88c4bd', // Move to ENVs in the future
+		url,
 
 		// Application metadata for identification in the monitoring system.
 		app: {
@@ -34,4 +36,6 @@ export function initFaro() {
 			new TracingInstrumentation(),
 		],
 	});
+
+	return faro;
 }

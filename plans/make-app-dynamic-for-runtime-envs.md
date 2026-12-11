@@ -7,20 +7,24 @@ is supplied at **runtime** through environment variables. Any env var read while
 **rendered** is evaluated when Next.js prerenders that route at **build time**, so the build
 machine's value gets frozen into the shipped HTML/RSC payload.
 
-An audit of `process.env` usage in `src/` shows only three variables are read in the render path,
-and all three sit in the **root layout**:
+An audit of `process.env` usage in `src/` shows only four variables are read in the render path,
+and all four sit in the **root layout** (or its subtree):
 
 | Env var                                                    | Read at                                                                                |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `INSTANCE_WARNING_HIDDEN`                                  | `src/app/layout.tsx:44`                                                                |
 | `INSTANCE_WARNING_COLOR/TEXT/LINK/LINK_TEXT/CONTINUE_TEXT` | `src/features/(shared)/_components/InstanceWarning/InstanceWarning.server.tsx:44-51`   |
 | `CARTO_API_KEY`                                            | `src/features/(map)/_components/mapBackgroundLayers/CartoApiKeyProvider.server.tsx:22` |
+| `FARO_URL`                                                 | `src/features/(shared)/_components/providers/grafana/FaroClient.server.tsx`            |
+
+`FaroClientServer` already calls `await connection()` before reading `FARO_URL`, so the routes currently
+render at request time; this plan still owns removing the per-route `force-dynamic` flags and pinning
+`connection()` in the layout as the single mechanism.
 
 Everything else already reads env at request time and is unaffected:
 
 - `OID_CLIENT_ID`, `OID_IAM_ISSUER_URL`, `OID_SELF_REDIRECT_URL`, `PID_URL` — `/api/auth/*` route handlers
 - `OEO_URL` — `/api/jobs/*`, `/api/seasons/get`
-- `FARO_URL`, `NODE_ENV` — `/api/faro`
 - `PID_URL` — `src/middleware.ts`
 - `OIDC_MODE` — `requireSessionId`, used only by middleware and route handlers
 

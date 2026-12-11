@@ -6,9 +6,37 @@ import { LayersList } from '@deck.gl/core';
 import DeckGL from '@deck.gl/react';
 import { TileLayer } from '@deck.gl/geo-layers';
 import { BitmapLayer } from '@deck.gl/layers';
+import { faro, isInternalFaroOnGlobalObject } from '@grafana/faro-web-sdk';
 import BackgroundLayersControl from '../mapBackgroundLayers/BackgroundLayersControl';
 import { getBackgroundLayers } from '../mapBackgroundLayers/backgroundLayers.js';
 import { useCartoApiKey } from '../mapBackgroundLayers/CartoApiKeyProvider.client';
+
+/** Minimum gap between basemap tile-failure reports, in milliseconds. */
+const TILE_ERROR_REPORT_INTERVAL_MS = 30_000;
+
+/** Timestamp of the last tile-failure report; module-level so the throttle is page-wide. */
+let lastTileErrorReportAt = 0;
+
+/**
+ * Reports a basemap tile failure to Faro at most once per interval, so an outage
+ * that fails many tiles does not flood the collector. Falls back to
+ * `console.error` when Faro is not initialized.
+ *
+ * @param {unknown} error - The tile loading error.
+ */
+const reportTileError = (error: unknown) => {
+	if (!isInternalFaroOnGlobalObject()) {
+		console.error(error);
+		return;
+	}
+
+	const now = Date.now();
+	if (now - lastTileErrorReportAt < TILE_ERROR_REPORT_INTERVAL_MS) {
+		return;
+	}
+	lastTileErrorReportAt = now;
+	faro.api.pushError(error instanceof Error ? error : new Error(String(error)));
+};
 
 /**
  * Interface for the RenderMapProps.
@@ -89,6 +117,7 @@ const RenderingMap: React.FC<RenderMapProps> = (props: RenderMapProps) => {
 			maxZoom: 17,
 			minZoom: 0,
 			tileSize: 256,
+			onTileError: reportTileError,
 
 			renderSubLayers: (props: any) => {
 				const { boundingBox } = props.tile;
