@@ -1,3 +1,9 @@
+## [0.10.1](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.10.0...v0.10.1) (2026-12-11)
+
+### Bug Fixes
+
+* **ci:** ignore generated CHANGELOG.md in Prettier ([0f5e83e](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/0f5e83eff25f94f7fed1c50c9b4965cf438a4593))
+
 ## [0.10.0](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.9.1...v0.10.0) (2026-12-11)
 
 ### Features
