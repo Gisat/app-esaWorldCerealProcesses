@@ -7,6 +7,7 @@ import ControlButtons from './ControlButtons';
 import { area as turfArea } from '@turf/area';
 import { polygon as turfPolygon } from '@turf/helpers';
 import { BoundingBoxExtent } from '@features/(processes)/_types/boundingBoxExtent';
+import { faro } from '@grafana/faro-web-sdk';
 
 const defaultMapSize: Array<number> = [500, 500]; // Default map size in pixels
 
@@ -199,7 +200,9 @@ export const MapBBox = function ({
 				const bboxExtent = convertPointsToExtent(bboxPoints);
 				setBboxExtent?.(bboxExtent);
 			} catch (error) {
-				console.warn('Failed to calculate initial view from bbox:', error);
+				faro.api?.pushError(error instanceof Error ? error : new Error(String(error)), {
+					context: { message: 'Failed to calculate initial view from bbox' },
+				});
 				// Fall back to default view if bbox calculation fails
 				setInitialView(defaultMapView);
 			}
