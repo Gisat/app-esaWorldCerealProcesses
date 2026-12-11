@@ -1,3 +1,15 @@
+## [0.10.0](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.9.1...v0.10.0) (2026-12-11)
+
+### Features
+
+* **config:** require and validate FARO_URL at startup ([ba64b0f](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/ba64b0f9edd86a5fce196823665bb4b03db6fd3e))
+* **faro:** pass collector URL from server to client ([33491f9](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/33491f9eeaa5cdf79c1b2eb1ad1e819f43d4ac8d))
+* **faro:** report client-side failures to the collector ([3d8db5b](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/3d8db5bfd337c5ebde9736e59b6cbcda3cabf2c3))
+
+### Bug Fixes
+
+* **faro:** detect Faro initialization for tile-error fallback ([b2ea331](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/b2ea331f89d7e2e0798366ee9c2c23619fff9ecd))
+
 ## [0.9.1](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.9.0...v0.9.1) (2026-09-29)
 
 ### Bug Fixes
