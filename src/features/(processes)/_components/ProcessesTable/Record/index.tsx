@@ -23,9 +23,15 @@ import downloadFormParams from '@features/(processes)/_constants/download-offici
 import customProductFormParams from '@features/(processes)/_constants/generate-custom-products/formParams';
 import ProductValuesInfo from '../ProductValuesInfo';
 import ProductResultsInfo from '../ProductResultsInfo';
+import { faro } from '@grafana/faro-web-sdk';
 
 const fetcher = (url: string) => {
-	return fetch(`${url}`, { credentials: 'include' }).then((r) => r.json());
+	return fetch(`${url}`, { credentials: 'include' })
+		.then((r) => r.json())
+		.catch((error: unknown) => {
+			faro.api?.pushError(error instanceof Error ? error : new Error(String(error)));
+			throw error;
+		});
 };
 
 type Props = {
