@@ -20,6 +20,13 @@
 			"matchUpdateTypes": ["major"],
 			"groupName": null,
 			"groupSlug": null
+		},
+		{
+			"description": "Group ESLint core packages so eslint and @eslint/js majors are upgraded together.",
+			"matchPackageNames": ["eslint", "@eslint/js"],
+			"matchUpdateTypes": ["major"],
+			"groupName": "eslint core",
+			"groupSlug": "eslint-core"
 		}
 	]
 }
