@@ -1,3 +1,10 @@
+## [0.10.2](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.10.1...v0.10.2) (2026-12-12)
+
+### Bug Fixes
+
+* **deps:** update minor updates ([056c0d3](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/056c0d34e910073383824afdd86890ac6642df3c))
+* **test:** load jest-dom matcher types in TS program ([49a5d9a](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/49a5d9ac1d80d4fab88cc08e9576c1f584f19cad))
+
 ## [0.10.1](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.10.0...v0.10.1) (2026-12-11)
 
 ### Bug Fixes
