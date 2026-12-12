@@ -1,26 +1,7 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["config:recommended"],
-	"dependencyDashboardApproval": false,
+	"extends": ["github>Gisat/env-github-workflows//renovate-preset.json"],
 	"packageRules": [
-		{
-			"description": "Group all patch updates (fixes) into a single PR.",
-			"matchUpdateTypes": ["patch"],
-			"groupName": "patch updates",
-			"groupSlug": "patch"
-		},
-		{
-			"description": "Group all minor updates into a single PR.",
-			"matchUpdateTypes": ["minor"],
-			"groupName": "minor updates",
-			"groupSlug": "minor"
-		},
-		{
-			"description": "Keep each major update in its own PR.",
-			"matchUpdateTypes": ["major"],
-			"groupName": null,
-			"groupSlug": null
-		},
 		{
 			"description": "Group ESLint core packages so eslint and @eslint/js majors are upgraded together.",
 			"matchPackageNames": ["eslint", "@eslint/js"],
