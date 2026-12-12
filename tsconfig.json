@@ -5,6 +5,7 @@
 		"skipLibCheck": true,
 		"strict": true,
 		"noEmit": true,
+		"rootDir": ".",
 		"esModuleInterop": true,
 		"module": "esnext",
 		"moduleResolution": "bundler",
@@ -18,7 +19,6 @@
 				"name": "next"
 			}
 		],
-		"baseUrl": ".",
 		"paths": {
 			"@app/*": ["./src/app/*"],
 			"@config/*": ["./src/config/*"],

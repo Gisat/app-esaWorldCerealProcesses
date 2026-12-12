@@ -27,6 +27,11 @@
 			"matchUpdateTypes": ["major"],
 			"groupName": "eslint core",
 			"groupSlug": "eslint-core"
+		},
+		{
+			"description": "Cap TypeScript below 6.1: typescript-eslint requires <6.1.0 and ts-jest requires <7. Lift this cap once both support newer TypeScript.",
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<6.1.0"
 		}
 	]
 }
