@@ -11,6 +11,11 @@ const __dirname = dirname(__filename);
 
 const nextConfig = {
 	output: 'standalone',
+	agentRules: false,
+	experimental: {
+		agentUpgrade: false,
+		agentFeedback: false,
+	},
 	// reactStrictMode: false,
 	turbopack: {
 		root: __dirname,
