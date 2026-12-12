@@ -1,3 +1,9 @@
+## [0.10.4](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.10.3...v0.10.4) (2026-12-12)
+
+### Bug Fixes
+
+* **deps:** update dependency uuid to v14 ([bc977c2](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/bc977c2e88e76f08793b7e26aed792108d7b6d02))
+
 ## [0.10.3](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.10.2...v0.10.3) (2026-12-12)
 
 ### Bug Fixes
