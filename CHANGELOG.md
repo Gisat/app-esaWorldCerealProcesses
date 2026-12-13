@@ -1,3 +1,9 @@
+## [0.11.0](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.10.4...v0.11.0) (2026-12-13)
+
+### Features
+
+* **api:** add health endpoint ([29007e4](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/29007e43223d0606da1b717ab10b66066e22fcca))
+
 ## [0.10.4](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.10.3...v0.10.4) (2026-12-12)
 
 ### Bug Fixes
