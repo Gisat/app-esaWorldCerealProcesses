@@ -1,41 +1,41 @@
 # syntax=docker/dockerfile:1
 
-FROM node:lts-alpine AS deps
+# Pin tag + multi-arch index digest for reproducible builds on linux/amd64 and linux/arm64.
+FROM node:26.14.0-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
+
 WORKDIR /app
 
-COPY package.json package-lock.json* ./
+ENV NEXT_TELEMETRY_DISABLED=1
+
+COPY package.json package-lock.json ./
 
 RUN --mount=type=cache,target=/root/.npm \
-    npm ci --omit=dev
-
-FROM node:lts-alpine AS builder
-WORKDIR /app
-
-COPY --from=deps /app/node_modules ./node_modules
-COPY package.json package-lock.json* ./
-
-RUN --mount=type=cache,target=/root/.npm \
-    npm ci
+    npm ci --no-audit --no-fund
 
 COPY . .
 
 RUN npm run build
 
-FROM node:lts-alpine AS runner
+FROM node:26.14.0-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS runner
+
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0
 
 RUN mkdir -p /home/node/app /mnt/app-data && \
     chown -R node:node /home/node/app /mnt/app-data
 
 WORKDIR /home/node/app
 
-ENV NODE_ENV=production
-ENV PORT=3000
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
 
 USER node
 
-COPY --from=builder --chown=node:node /app/.next/standalone ./
-COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+EXPOSE 3000
 
-EXPOSE $PORT
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD ["node", "-e", "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/api/health').then((res) => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))"]
 
 CMD ["node", "server.js"]
