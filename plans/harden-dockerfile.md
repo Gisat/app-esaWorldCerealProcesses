@@ -30,6 +30,7 @@ one. The app is a Next.js 16 standalone build served by `node server.js`.
 
 - `Dockerfile` — rewritten with two pinned stages and a healthcheck.
 - `src/app/api/health/route.ts` — new liveness endpoint used by the healthcheck.
+- `docs/sample-env.txt` — unquoted values and notes on env-file quote handling.
 - `plans/harden-dockerfile.md` — this plan.
 
 ## Verification
@@ -40,3 +41,11 @@ one. The app is a Next.js 16 standalone build served by `node server.js`.
 - `docker build -t app-esaworldcereal:test .`
 - `docker run -d -p 3000:3000 --name ewc-test app-esaworldcereal:test`, then wait for the
   container to report `healthy` via `docker inspect` and check `GET /api/health` returns 200.
+
+## Notes
+
+Environment files are not shell. `docker run --env-file` and Compose `env_file` keep double quotes
+as part of the value, while Next.js strips them when loading `.env`; quoted values therefore work
+in dev but break container runtime configuration such as CSS colors, text, and URLs.
+`docs/sample-env.txt` keeps values unquoted and uses an `rgb(...)` color because a leading `#` is
+treated as a comment by Next.js' `.env` loader and would be read as an empty value.

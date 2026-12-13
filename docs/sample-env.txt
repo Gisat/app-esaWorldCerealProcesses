@@ -1,3 +1,11 @@
+# Environment files are not shell. Do NOT wrap values in double quotes:
+# Docker `--env-file` and Compose `env_file` keep the quotes as part of the
+# value, while Next.js' .env loader strips them, so quoted values work in dev
+# but break container runtime configuration (CSS colors, text, URLs). Values
+# with spaces can stay unquoted. Avoid values that start with `#`: Next.js
+# treats a leading `#` as a comment and reads an empty value, so use an
+# unquoted `rgb(...)` color for INSTANCE_WARNING_COLOR.
+
 # CLIENT_ID=worldcereal-vdm   # Terrascope
 OID_CLIENT_ID=openeo-worldcereal-vdm  # CDSE
 OIDC_MODE=user # user (default) or device
@@ -18,8 +26,8 @@ CARTO_API_KEY=
 
 # Warning instance
 INSTANCE_WARNING_HIDDEN=false
-INSTANCE_WARNING_COLOR="#0026bd"
-INSTANCE_WARNING_TEXT="Work in progress. This page is subject to change or service interruptions as we make improvements. (Production link is fe-core temporarily)"
-INSTANCE_WARNING_LINK="https://pantherdocs-dev.gisat.cz/"
-INSTANCE_WARNING_LINK_TEXT="Explore official version"
-INSTANCE_WARNING_CONTINUE_TEXT="Continue to developer version"
+INSTANCE_WARNING_COLOR=rgb(0,38,189)
+INSTANCE_WARNING_TEXT=Work in progress. This page is subject to change or service interruptions as we make improvements. (Production link is fe-core temporarily)
+INSTANCE_WARNING_LINK=https://pantherdocs-dev.gisat.cz/
+INSTANCE_WARNING_LINK_TEXT=Explore official version
+INSTANCE_WARNING_CONTINUE_TEXT=Continue to developer version
