@@ -6,7 +6,6 @@ import { useInstanceWarningDismissed } from '@features/(shared)/_hooks/useInstan
 
 interface InstanceWarningClientProps {
 	color?: string | undefined;
-	hidden?: boolean;
 	text?: string | undefined;
 	link?: string | undefined;
 	linkText?: string | undefined;
@@ -19,7 +18,6 @@ interface InstanceWarningClientProps {
  */
 export const InstanceWarningClient: React.FC<InstanceWarningClientProps> = ({
 	color,
-	hidden,
 	text,
 	link,
 	linkText = 'Open production',
@@ -31,9 +29,8 @@ export const InstanceWarningClient: React.FC<InstanceWarningClientProps> = ({
 	// cannot blink in on refresh. The real sessionStorage value is read after
 	// hydration; fresh sessions show the banner then.
 	const [dismissed, dismiss] = useInstanceWarningDismissed();
-	const closed = hidden === true || dismissed;
 
-	if (closed) return null;
+	if (dismissed) return null;
 
 	const cardBg = color ?? '#3d52c4';
 
