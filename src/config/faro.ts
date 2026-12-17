@@ -1,25 +1,4 @@
-/**
- * Tests whether a value is an absolute HTTP(S) URL.
- *
- * `FARO_URL` configures where the browser SDK posts telemetry; only absolute
- * `http:`/`https:` URLs are accepted so a malformed or non-HTTP value cannot
- * silently disable monitoring or point the collector at a non-web scheme.
- *
- * @param {string | undefined} value - Candidate URL from configuration.
- * @returns {boolean} `true` when the value is an absolute HTTP(S) URL.
- */
-const isAbsoluteHttpUrl = (value: string | undefined): boolean => {
-	if (!value) {
-		return false;
-	}
-
-	try {
-		const url = new URL(value.trim());
-		return url.protocol === 'http:' || url.protocol === 'https:';
-	} catch {
-		return false;
-	}
-};
+import { isAbsoluteHttpUrl } from './safeExternalUrl';
 
 /**
  * Returns the configured Grafana Faro collector URL or throws when it is missing or malformed.
