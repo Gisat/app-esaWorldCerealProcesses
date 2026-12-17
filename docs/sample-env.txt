@@ -24,7 +24,7 @@ DATABASE_STATE_EXPIRATION_SEC=3600
 # Request a free key at https://carto.com/basemaps/apikey
 CARTO_API_KEY=
 
-# Warning instance
+# Warning instance — when enabled, INSTANCE_WARNING_LINK must be an absolute http(s) URL; validated at startup.
 INSTANCE_WARNING_HIDDEN=false
 INSTANCE_WARNING_COLOR=rgb(0,38,189)
 INSTANCE_WARNING_TEXT=Work in progress. This page is subject to change or service interruptions as we make improvements. (Production link is fe-core temporarily)
