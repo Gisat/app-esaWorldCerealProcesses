@@ -11,11 +11,11 @@ import { isAbsoluteHttpUrl } from './safeExternalUrl';
  *
  * @param {string | undefined} hidden - Raw `INSTANCE_WARNING_HIDDEN` value.
  * @param {string | undefined} link - Raw `INSTANCE_WARNING_LINK` value.
- * @returns {string | undefined} The trimmed link, or `undefined` when hidden or no link is set.
- * @throws {Error} When the warning is enabled and the link is set but not an absolute HTTP(S) URL.
+ * @returns {string | undefined} The trimmed link, or `undefined` when hidden or no/blank link is set.
+ * @throws {Error} When the warning is enabled and a non-blank link is set but not an absolute HTTP(S) URL.
  */
 export const assertInstanceWarningLink = (hidden: string | undefined, link: string | undefined): string | undefined => {
-	if (hidden === 'true' || !link) {
+	if (hidden === 'true' || !link || !link.trim()) {
 		return undefined;
 	}
 

@@ -10,6 +10,11 @@ describe('assertInstanceWarningLink', () => {
 		expect(() => assertInstanceWarningLink('false', '')).not.toThrow();
 	});
 
+	it('does nothing when the link is blank', () => {
+		expect(() => assertInstanceWarningLink('false', '   ')).not.toThrow();
+		expect(assertInstanceWarningLink(undefined, ' \t\n ')).toBeUndefined();
+	});
+
 	it('accepts an absolute http(s) link', () => {
 		expect(() => assertInstanceWarningLink(undefined, 'https://example.com')).not.toThrow();
 		expect(() => assertInstanceWarningLink('false', 'http://localhost:3000')).not.toThrow();
