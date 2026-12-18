@@ -1,3 +1,15 @@
+## [0.12.0](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.11.0...v0.12.0) (2026-12-18)
+
+### Features
+
+* **config:** fail fast on invalid env at server startup ([9e0d126](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/9e0d1264e8b8c0b242f7873493f54285dcce6f5b))
+* **config:** validate INSTANCE_WARNING_LINK as absolute URL ([00957a1](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/00957a1956f9f7b001f1675d05362f0184a9f736))
+* **instance-warning:** resolve visibility at request time ([518c6e5](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/518c6e5f89f76882858f4211b94e7c571beb09e7))
+
+### Bug Fixes
+
+* **config:** treat blank INSTANCE_WARNING_LINK as unset ([b846e58](https://github.com/Gisat/app-esaWorldCerealProcesses/commit/b846e58943c6fe10918b6dcdd12d7029bb15430c))
+
 ## [0.11.0](https://github.com/Gisat/app-esaWorldCerealProcesses/compare/v0.10.4...v0.11.0) (2026-12-13)
 
 ### Features
