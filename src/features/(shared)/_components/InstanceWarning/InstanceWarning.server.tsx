@@ -1,3 +1,6 @@
+import { assertInstanceWarningLink } from '@config/instanceWarning';
+import { connection } from 'next/server';
+
 import { InstanceWarningClient } from './InstanceWarning.client';
 
 /**
@@ -12,7 +15,6 @@ interface InstanceWarningServerProps {
 
 // Default values for the instance warning if environment values are not available
 export const DEFAULT_INSTANCE_WARNING = {
-	hidden: false,
 	color: '#d81b1b',
 	text: 'DEV version',
 	link: undefined,
@@ -24,8 +26,11 @@ export const DEFAULT_INSTANCE_WARNING = {
  * Server component that reads the instance environment variables and renders
  * the InstanceWarningClient component with the fetched values.
  *
- * Reads the following environment variables that control the banner directly
- * from `process.env` (no extra client round-trip needed):
+ * Owns the visibility gate: renders nothing when `INSTANCE_WARNING_HIDDEN` is
+ * `true`. Awaits `connection()` before reading the following environment
+ * variables from `process.env`, so visibility and props are evaluated at request
+ * time instead of being baked into the static shell, and no extra client
+ * round-trip is needed:
  * - INSTANCE_WARNING_HIDDEN
  * - INSTANCE_WARNING_COLOR
  * - INSTANCE_WARNING_TEXT
@@ -33,14 +38,16 @@ export const DEFAULT_INSTANCE_WARNING = {
  * - INSTANCE_WARNING_LINK_TEXT
  * - INSTANCE_WARNING_CONTINUE_TEXT
  *
+ * An invalid `INSTANCE_WARNING_LINK` is fatal while the warning is enabled, so
+ * an unsafe scheme can never reach the rendered `href`.
+ *
  * @param {InstanceWarningServerProps} [props] - Component props.
- * @returns {React.ReactElement} The client warning component.
+ * @returns {Promise<React.ReactElement | null>} The client warning component, or `null` when hidden.
+ * @throws {Error} When the warning is enabled and `INSTANCE_WARNING_LINK` is not an absolute HTTP(S) URL.
  */
-export function InstanceWarningServer({ fullWindow }: InstanceWarningServerProps = {}) {
-	// Read the instance warning configuration directly from process.env
-	// (this is a server component so process.env is available). The
-	// endpoint `/api/envs` is not necessary anymore and caused an extra
-	// round-trip during SSR.
+export async function InstanceWarningServer({ fullWindow = true }: InstanceWarningServerProps = {}) {
+	await connection();
+
 	const {
 		INSTANCE_WARNING_HIDDEN,
 		INSTANCE_WARNING_COLOR,
@@ -50,19 +57,22 @@ export function InstanceWarningServer({ fullWindow }: InstanceWarningServerProps
 		INSTANCE_WARNING_CONTINUE_TEXT,
 	} = process.env;
 
-	// Merge fetched data with defaults. When data is missing, use DEFAULT_INSTANCE_WARNING.
+	if (INSTANCE_WARNING_HIDDEN === 'true') {
+		return null;
+	}
+
+	const link = assertInstanceWarningLink(INSTANCE_WARNING_HIDDEN, INSTANCE_WARNING_LINK);
+
 	const merged = {
-		hidden: INSTANCE_WARNING_HIDDEN === 'true' ? true : DEFAULT_INSTANCE_WARNING.hidden,
 		color: INSTANCE_WARNING_COLOR ?? DEFAULT_INSTANCE_WARNING.color,
 		text: INSTANCE_WARNING_TEXT ?? DEFAULT_INSTANCE_WARNING.text,
-		link: INSTANCE_WARNING_LINK ?? DEFAULT_INSTANCE_WARNING.link,
+		link: link ?? DEFAULT_INSTANCE_WARNING.link,
 		linkText: INSTANCE_WARNING_LINK_TEXT ?? DEFAULT_INSTANCE_WARNING.linkText,
 		continueText: INSTANCE_WARNING_CONTINUE_TEXT ?? DEFAULT_INSTANCE_WARNING.continueText,
 	};
 
 	return (
 		<InstanceWarningClient
-			hidden={merged.hidden}
 			color={merged.color}
 			text={merged.text}
 			link={merged.link}
