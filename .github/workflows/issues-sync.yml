@@ -9,7 +9,7 @@ jobs:
   sync:
     # @main is intentional: the shared repo is private and Gisat-owned, and this repository
     # is in the same organization (see Gisat/env-github-workflows README).
-    uses: Gisat/env-github-workflows/.github/workflows/issues-sync.yml@main
+    uses: Gisat/env-github-workflows/.github/workflows/issues-sync.yml@64809dbefc4fb3c12576a2ebc828745afd0632e6 # main
     secrets:
       NOTION_SYNC_APP_ID: ${{ secrets.NOTION_SYNC_APP_ID }}
       NOTION_SYNC_APP_KEY: ${{ secrets.NOTION_SYNC_APP_KEY }}

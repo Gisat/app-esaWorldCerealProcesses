@@ -26,7 +26,7 @@ jobs:
     if: ${{ github.base_ref == github.event.repository.default_branch }}
     permissions:
       actions: read
-    uses: Gisat/env-github-workflows/.github/workflows/wait-for-checks.yml@main
+    uses: Gisat/env-github-workflows/.github/workflows/wait-for-checks.yml@64809dbefc4fb3c12576a2ebc828745afd0632e6 # main
     with:
       workflows: pr-checks.yml
 
@@ -34,7 +34,7 @@ jobs:
     needs: wait-for-checks
     # Run even when the wait was skipped for a PR to a non-default branch.
     if: ${{ !cancelled() }}
-    uses: Gisat/env-github-workflows/.github/workflows/pr-agent.yml@main
+    uses: Gisat/env-github-workflows/.github/workflows/pr-agent.yml@64809dbefc4fb3c12576a2ebc828745afd0632e6 # main
     with:
       auto_approve: true
       # default branch: CI runs, so require it (the wait above made it complete).
