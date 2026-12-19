@@ -17,6 +17,6 @@ jobs:
   release:
     # @main is intentional: the shared repo is private and Gisat-owned, and this repository
     # is in the same organization (see Gisat/env-github-workflows README).
-    uses: Gisat/env-github-workflows/.github/workflows/release.yml@main
+    uses: Gisat/env-github-workflows/.github/workflows/release.yml@64809dbefc4fb3c12576a2ebc828745afd0632e6 # main
     secrets:
       DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
